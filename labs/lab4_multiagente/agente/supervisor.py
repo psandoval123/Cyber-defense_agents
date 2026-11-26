@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Protocol
 
-from estado import EstadoIncidente, entrada_traza, extender_traza
+from estado import EstadoIncidente, ahora_iso, entrada_traza, extender_traza
 from hunting import ejecutar_hunting
 from modelo import ModeloJSON
 from respuesta import ejecutar_respuesta
@@ -130,3 +130,130 @@ def ejecutar_hasta_aprobacion_manual(
     if _ruta_respuesta(actual) == "cerrar":
         return _aplicar(actual, nodo_cierre(actual))
     return _aplicar(actual, nodo_compuerta(actual))
+
+
+class EnforcerLike(Protocol):
+    def aplicar(self, orden: dict[str, Any], aprobacion: dict[str, Any]) -> dict[str, Any]: ...
+    def verificar(self, host: str) -> dict[str, Any]: ...
+    def rollback(self, host: str, actor: str) -> dict[str, Any]: ...
+
+
+def continuar_tras_aprobacion(
+    state: EstadoIncidente,
+    *,
+    aprobado: bool,
+    actor: str,
+    modo: str,
+    enforcer: EnforcerLike,
+) -> EstadoIncidente:
+    """Reanuda el caso desde la compuerta y aplica una decisión registrada."""
+    if state.get("estado") != "esperando_aprobacion":
+        raise ValueError("El caso no está esperando aprobación")
+    orden = state.get("respuesta", {}).get("orden")
+    if not orden:
+        raise ValueError("No existe una orden para aprobar")
+    if modo not in {"manual", "auto_evaluador"}:
+        raise ValueError("Modo de aprobación inválido")
+    if not actor.strip():
+        raise ValueError("La decisión debe identificar un actor")
+
+    aprobacion = {
+        "timestamp": ahora_iso(),
+        "decision": "aprobada" if aprobado else "rechazada",
+        "orden_id": orden["orden_id"],
+        "objetivo": orden["objetivo"],
+        "actor": actor.strip(),
+        "modo": modo,
+    }
+    respuesta = dict(state["respuesta"])
+    orden_actualizada = dict(orden)
+
+    if not aprobado:
+        orden_actualizada["estado"] = "rechazada"
+        respuesta["orden"] = orden_actualizada
+        return _aplicar(state, {
+            "estado": "cerrado_sin_contencion",
+            "aprobacion": aprobacion,
+            "respuesta": respuesta,
+            "traza": extender_traza(state, entrada_traza(
+                "supervisor", "registrar_aprobacion", resultado="rechazada",
+                detalle={"orden_id": orden["orden_id"], "actor": actor, "modo": modo},
+            )),
+        })
+
+    try:
+        aplicacion = enforcer.aplicar(orden, aprobacion)
+        verificacion = enforcer.verificar(orden["objetivo"])
+        if not verificacion.get("aislado"):
+            raise RuntimeError("La verificación no confirmó el aislamiento")
+    except Exception as exc:  # noqa: BLE001 - debe cerrar de forma segura
+        errores = [*state.get("errores", []), {
+            "agente": "supervisor",
+            "tipo": "error_contencion",
+            "detalle": f"{type(exc).__name__}: {exc}",
+        }]
+        return _aplicar(state, {
+            "estado": "error_contencion",
+            "aprobacion": aprobacion,
+            "errores": errores,
+            "traza": extender_traza(state, entrada_traza(
+                "supervisor", "ejecutar_contencion", resultado="error",
+                detalle={"error": f"{type(exc).__name__}: {exc}"},
+            )),
+        })
+
+    orden_actualizada["estado"] = "aplicada"
+    respuesta["orden"] = orden_actualizada
+    contencion = {
+        "objetivo": orden["objetivo"],
+        "orden_id": orden["orden_id"],
+        "aplicacion": aplicacion,
+        "verificacion": verificacion,
+        "rollback_disponible": True,
+    }
+    traza = extender_traza(state, entrada_traza(
+        "control", "aplicar_aislamiento", evidencia=orden.get("evidence_ids", []),
+        detalle={"objetivo": orden["objetivo"], "orden_id": orden["orden_id"]},
+    ))
+    temporal = _aplicar(state, {"traza": traza})
+    traza = extender_traza(temporal, entrada_traza(
+        "control", "verificar_aislamiento", resultado="confirmado",
+        detalle={"objetivo": orden["objetivo"]},
+    ))
+    return _aplicar(state, {
+        "estado": "contenido",
+        "aprobacion": aprobacion,
+        "respuesta": respuesta,
+        "contencion": contencion,
+        "traza": traza,
+    })
+
+
+def ejecutar_rollback(
+    state: EstadoIncidente, *, actor: str, enforcer: EnforcerLike
+) -> EstadoIncidente:
+    """Revierte una contención; repetirlo conserva un resultado seguro."""
+    contencion = state.get("contencion")
+    if not contencion or not contencion.get("objetivo"):
+        raise ValueError("El caso no tiene una contención reversible")
+    if not actor.strip():
+        raise ValueError("El rollback debe identificar un actor")
+    host = contencion["objetivo"]
+    resultado = enforcer.rollback(host, actor.strip())
+    verificacion = enforcer.verificar(host)
+    if verificacion.get("aislado"):
+        raise RuntimeError("El host continúa aislado tras el rollback")
+    contencion_actualizada = dict(contencion)
+    contencion_actualizada.update({
+        "rollback": resultado,
+        "verificacion_rollback": verificacion,
+        "rollback_disponible": False,
+    })
+    return _aplicar(state, {
+        "estado": "rollback_completo",
+        "contencion": contencion_actualizada,
+        "traza": extender_traza(state, entrada_traza(
+            "control", "rollback", resultado=resultado["resultado"],
+            detalle={"objetivo": host, "actor": actor.strip()},
+        )),
+    })
