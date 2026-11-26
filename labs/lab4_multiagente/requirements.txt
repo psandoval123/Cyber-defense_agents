@@ -1,0 +1,8 @@
+# Orquestación y modelo local
+langgraph>=0.2.0,<2.0.0
+ollama>=0.4.0,<1.0.0
+
+# Dashboard
+streamlit>=1.38.0,<2.0.0
+pandas>=2.2.0,<3.0.0
+plotly>=5.24.0,<7.0.0

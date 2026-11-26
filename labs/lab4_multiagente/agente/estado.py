@@ -26,6 +26,12 @@ class EstadoIncidente(TypedDict, total=False):
     iteraciones_hunting: int
     errores: list[dict[str, Any]]
     traza: list[dict[str, Any]]
+    modo_modelo: str
+    motor_orquestacion: str
+    batch_id: str | None
+    inicio_ejecucion: str
+    fin_orquestacion: str
+    tiempo_orquestacion_s: float
 
 
 def ahora_iso() -> str:

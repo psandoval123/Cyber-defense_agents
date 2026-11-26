@@ -28,7 +28,7 @@ Investigar, diseñar y documentar laboratorios reproducibles que permitan evalua
 
 1. Documentación del contexto, metodología y evaluación.
 2. Infraestructura aislada para los laboratorios.
-3. Tres laboratorios: detección, respuesta y hunting.
-4. Agentes de triage, respuesta y hunting.
+3. Cuatro laboratorios: detección, respuesta, hunting y orquestación multiagente.
+4. Agentes de triage, respuesta y hunting, coordinados en el laboratorio final.
 5. Evidencias y métricas comparables.
 6. Informe final.

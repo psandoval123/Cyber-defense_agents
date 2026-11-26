@@ -16,7 +16,7 @@
 | Generación controlada | Scripts y datos sintéticos | Producir eventos reproducibles |
 | Sensores | Suricata, Zeek y Wazuh | Generar telemetría y alertas |
 | Análisis | SIEM o almacenamiento de eventos | Normalizar, consultar y correlacionar |
-| Agentes | Triage, respuesta y hunting | Razonar sobre tareas acotadas y registrar trazabilidad |
+| Agentes | Triage, respuesta, hunting y supervisor multiagente | Razonar sobre tareas acotadas, compartir estado y registrar trazabilidad |
 | Herramientas | Consulta SIEM, enriquecimiento IOC, caso, informe y bloqueo simulado | Ejecutar acciones con contratos explícitos |
 | Gestión de casos | TheHive y componentes compatibles | Registrar incidentes, observables y acciones |
 | Evidencias | `data/`, `assets/`, `notebooks/` e `informe/` | Conservar resultados verificables |
@@ -40,9 +40,21 @@ flowchart LR
     L --> M[Respuesta simulada y trazable]
 ```
 
+## Evolución implementada en el Laboratorio 4
+
+El Laboratorio 4 añade un supervisor LangGraph sobre los tres agentes. El
+supervisor mantiene un caso compartido, aplica transiciones explícitas y detiene
+el flujo en una compuerta de aprobación. La contención se ejecuta mediante un
+enforcer separado, restringido a una lista permitida y con rollback idempotente.
+Los agentes solo reciben telemetría operativa; el ground truth permanece separado
+y se utiliza después por el evaluador.
+
 ## Límites iniciales
 
-La primera versión no ejecutará bloqueos reales ni acciones destructivas. Las herramientas de respuesta producirán acciones simuladas, con parámetros, autorización, resultado y evidencia.
+La primera versión se diseñó sin bloqueos reales ni acciones destructivas. El Lab
+2 validó un bloqueo con `iptables` dentro de una red Docker aislada; el Lab 4 usa
+un estado de aislamiento simulado para concentrar la evaluación en coordinación,
+aprobación, trazabilidad y reversibilidad.
 
 La elección concreta de SIEM, almacenamiento, modelo local y mecanismo de RAG se validará durante el diseño de infraestructura. No se fijan credenciales ni resultados en esta fase.
 

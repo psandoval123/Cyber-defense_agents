@@ -6,6 +6,7 @@ import json
 from typing import Any
 
 from analizadores import correlacionar_cadena
+from conocimiento import contexto
 from estado import EstadoIncidente, entrada_traza, extender_traza
 from modelo import ModeloJSON, consultar_con_fallback
 
@@ -18,6 +19,10 @@ def ejecutar_hunting(state: EstadoIncidente, modelo: ModeloJSON | None = None) -
     dominio = dns[0]["query"] if dns else None
     detectadas = sum(1 for etapa in caso.get("etapas", []) if etapa.get("detectada"))
     confianza = round(detectadas / 4, 2)
+    conocimiento, fuentes_conocimiento = contexto(
+        "hunting beaconing C2 periodicidad DNS transferencia exfiltracion T1071.001 T1041",
+        k=3,
+    )
 
     fallback = {
         "hipotesis": (
@@ -34,16 +39,26 @@ def ejecutar_hunting(state: EstadoIncidente, modelo: ModeloJSON | None = None) -
         system=(
             "Eres el agente de threat hunting de un SOC. Formula una hipótesis y "
             "resume los hallazgos usando solo el JSON recibido. No cambies IP, "
-            "dominio, técnica ni IDs. Responde JSON con 'hipotesis' y 'resumen'."
+            "dominio, técnica ni IDs. Cada campo debe tener máximo dos frases. "
+            "Responde SOLO JSON con 'hipotesis' y 'resumen'."
         ),
         user=json.dumps({
+            "conocimiento": conocimiento,
             "host": host,
             "canal": {k: canal.get(k) for k in (
                 "dst_ip", "servicios", "puertos", "conexiones", "cv", "periodico"
             )},
             "dns": dns,
             "transferencias": caso.get("transferencias", []),
-            "etapas": caso.get("etapas", []),
+            "etapas": [
+                {
+                    "nombre": etapa.get("nombre"),
+                    "detectada": etapa.get("detectada"),
+                    "attack_id": etapa.get("attack_id"),
+                    "cantidad_evidencias": len(etapa.get("evidence_ids", [])),
+                }
+                for etapa in caso.get("etapas", [])
+            ],
         }, ensure_ascii=False),
         fallback=fallback,
         campos_texto=("hipotesis", "resumen"),
@@ -79,6 +94,7 @@ def ejecutar_hunting(state: EstadoIncidente, modelo: ModeloJSON | None = None) -
         "tecnicas_attack": caso.get("tecnicas_attack", []),
         "evidence_ids": caso.get("evidence_ids", []),
         "confianza": confianza,
+        "fuentes_conocimiento": fuentes_conocimiento,
         "llm_fallback": bool(error),
     }
     errores = list(state.get("errores", []))

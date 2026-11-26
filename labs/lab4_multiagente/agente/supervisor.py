@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any, Protocol
 
 from estado import EstadoIncidente, ahora_iso, entrada_traza, extender_traza
@@ -10,7 +11,7 @@ from modelo import ModeloJSON
 from respuesta import ejecutar_respuesta
 from triage import ejecutar_triage
 
-MAX_REFINAMIENTOS = 2
+MAX_REFINAMIENTOS = max(1, int(os.getenv("LAB_MAX_REFINAMIENTOS", "2")))
 
 
 def nodo_compuerta(state: EstadoIncidente) -> dict[str, Any]:

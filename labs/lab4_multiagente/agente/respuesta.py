@@ -10,6 +10,7 @@ import ipaddress
 import json
 from typing import Any
 
+from conocimiento import contexto
 from estado import EstadoIncidente, entrada_traza, extender_traza
 from modelo import ModeloJSON, consultar_con_fallback
 
@@ -56,6 +57,9 @@ def ejecutar_respuesta(state: EstadoIncidente, modelo: ModeloJSON | None = None)
         }
 
     orden_id = f"ORD-{state['run_id']}-AISLAR"
+    conocimiento, fuentes_conocimiento = contexto(
+        "politica aislamiento aprobacion rollback contencion", k=2
+    )
     fallback = {
         "motivo": (
             f"Aislar {host} por correlación de reconocimiento, acceso anómalo, "
@@ -71,6 +75,7 @@ def ejecutar_respuesta(state: EstadoIncidente, modelo: ModeloJSON | None = None)
             "cambies el objetivo. Responde JSON con 'motivo' e 'impacto'."
         ),
         user=json.dumps({
+            "conocimiento": conocimiento,
             "objetivo": host,
             "c2": state.get("c2"),
             "tecnicas": state.get("tecnicas_attack", []),
@@ -97,6 +102,7 @@ def ejecutar_respuesta(state: EstadoIncidente, modelo: ModeloJSON | None = None)
     resultado = {
         "decision": "solicitar_aprobacion",
         "orden": orden,
+        "fuentes_conocimiento": fuentes_conocimiento,
         "llm_fallback": bool(error),
     }
     return {

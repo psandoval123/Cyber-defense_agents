@@ -6,6 +6,7 @@ import json
 from typing import Any
 
 from analizadores import seleccionar_alerta_inicial
+from conocimiento import contexto
 from estado import EstadoIncidente, entrada_traza, extender_traza
 from modelo import ModeloJSON, consultar_con_fallback
 
@@ -32,6 +33,9 @@ def ejecutar_triage(state: EstadoIncidente, modelo: ModeloJSON | None = None) ->
     categoria = alerta.get("category", "")
     investigar = severidad <= 2 and categoria == "attempted-recon"
     evidence_ids = [alerta["event_id"], *alerta.get("related_event_ids", [])]
+    conocimiento, fuentes_conocimiento = contexto(
+        f"triage reconocimiento {categoria} T1046", k=2
+    )
     fallback = {
         "resumen": (
             f"La alerta {alerta['event_id']} registra reconocimiento contra "
@@ -46,6 +50,7 @@ def ejecutar_triage(state: EstadoIncidente, modelo: ModeloJSON | None = None) ->
             "el campo 'resumen'."
         ),
         user=json.dumps({
+            "conocimiento": conocimiento,
             "alerta": {k: alerta.get(k) for k in (
                 "event_id", "timestamp", "severity", "category", "signature",
                 "src_ip", "dst_ip", "related_event_ids"
@@ -63,6 +68,7 @@ def ejecutar_triage(state: EstadoIncidente, modelo: ModeloJSON | None = None) ->
         "tecnicas_attack": ["T1046"] if investigar else [],
         "evidence_ids": evidence_ids,
         "resumen": texto["resumen"],
+        "fuentes_conocimiento": fuentes_conocimiento,
         "llm_fallback": bool(error),
     }
     errores = list(state.get("errores", []))

@@ -38,19 +38,44 @@ class OllamaLocal:
                 {"role": "user", "content": user},
             ],
             format="json",
-            options={"temperature": self.temperatura, "num_predict": 500, "num_ctx": 4096},
+            options={"temperature": self.temperatura, "num_predict": 300, "num_ctx": 4096},
         )
-        texto = respuesta["message"]["content"].strip()
+        return extraer_objeto_json(respuesta["message"]["content"])
+
+
+def extraer_objeto_json(texto: str) -> dict[str, Any]:
+    """Parsea JSON y recupera pares de texto si el modelo trunca el objeto.
+
+    La recuperación solo extrae valores string. Los consumidores aplican además
+    una lista permitida de campos, por lo que nunca altera entidades críticas.
+    """
+    texto = texto.strip()
+    try:
+        objeto = json.loads(texto)
+        if isinstance(objeto, dict):
+            return objeto
+    except json.JSONDecodeError:
+        pass
+
+    coincidencia = re.search(r"\{.*\}", texto, re.DOTALL)
+    if coincidencia:
         try:
-            objeto = json.loads(texto)
-        except json.JSONDecodeError:
-            coincidencia = re.search(r"\{.*\}", texto, re.DOTALL)
-            if not coincidencia:
-                raise ValueError("El modelo no devolvió JSON")
             objeto = json.loads(coincidencia.group(0))
-        if not isinstance(objeto, dict):
-            raise ValueError("La salida JSON no es un objeto")
-        return objeto
+            if isinstance(objeto, dict):
+                return objeto
+        except json.JSONDecodeError:
+            pass
+
+    recuperado: dict[str, str] = {}
+    patron = re.compile(r'"([A-Za-z_][A-Za-z0-9_]*)"\s*:\s*"((?:\\.|[^"\\])*)"')
+    for clave, valor_escapado in patron.findall(texto):
+        try:
+            recuperado[clave] = json.loads(f'"{valor_escapado}"')
+        except json.JSONDecodeError:
+            continue
+    if recuperado:
+        return recuperado
+    raise ValueError("El modelo no devolvió un objeto JSON recuperable")
 
 
 def consultar_con_fallback(
