@@ -1,0 +1,11 @@
+{
+  "conteos": {
+    "alertas": 2,
+    "aplicacion": 3,
+    "dns": 17,
+    "red": 125
+  },
+  "inicio": "2026-12-01T14:00:00Z",
+  "schema_version": "lab4-event-v1",
+  "semilla": 20261201
+}

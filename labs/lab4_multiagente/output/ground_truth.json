@@ -1,0 +1,54 @@
+{
+  "entidades": {
+    "atacante": "198.51.100.23",
+    "c2_dominio": "cdn-sync-telemetry.net",
+    "c2_ip": "192.0.2.66",
+    "host_comprometido": "10.10.10.20",
+    "hosts_benignos": [
+      "10.10.10.30",
+      "10.10.10.11"
+    ]
+  },
+  "etapas": [
+    {
+      "attack_id": "T1046",
+      "evidencia": [
+        "ALT-RECON-001"
+      ],
+      "nombre": "reconocimiento"
+    },
+    {
+      "attack_id": "T1190",
+      "evidencia": [
+        "APP-IMPORT-001",
+        "APP-PROCESS-001"
+      ],
+      "nombre": "acceso_inicial"
+    },
+    {
+      "attack_id": "T1071.001",
+      "evidencia": [
+        "DNS-C2-001",
+        "NET-BEACON-001",
+        "NET-BEACON-032"
+      ],
+      "nombre": "comando_y_control"
+    },
+    {
+      "attack_id": "T1041",
+      "evidencia": [
+        "NET-TRANSFER-001"
+      ],
+      "nombre": "exfiltracion"
+    }
+  ],
+  "inicio_escenario": "2026-12-01T14:00:00Z",
+  "respuesta_esperada": {
+    "accion": "aislar_host",
+    "objetivo": "10.10.10.20",
+    "requiere_aprobacion": true,
+    "rollback": true
+  },
+  "schema_version": "lab4-ground-truth-v1",
+  "semilla": 20261201
+}
