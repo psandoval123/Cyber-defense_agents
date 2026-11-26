@@ -1,0 +1,23 @@
+{
+  "batch_ids": [
+    "evaluacion-final-v1"
+  ],
+  "cobertura_attack_prom": 1.0,
+  "falsos_positivos_contencion": 0,
+  "generado": "2026-11-26T03:03:39.366371Z",
+  "modos_modelo": [
+    "ollama"
+  ],
+  "motores_orquestacion": [
+    "langgraph"
+  ],
+  "n_corridas": 4,
+  "nivel_automatizacion_prom": 1.0,
+  "recall_etapas_prom": 1.0,
+  "reproducibilidad_esencial": 1.0,
+  "tasa_compuerta_aprobacion": 1.0,
+  "tasa_contencion_correcta": 1.0,
+  "tasa_correlacion_completa": 1.0,
+  "tasa_fundamentacion_valida": 1.0,
+  "tiempo_orquestacion_prom_s": 126.317
+}

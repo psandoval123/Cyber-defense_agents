@@ -1,0 +1,135 @@
+{
+  "historial": [
+    {
+      "accion": "aislar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "modo_aprobacion": "auto_evaluador",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T024311Z-AISLAR",
+      "resultado": "aislado",
+      "timestamp": "2026-11-26T02:43:11.216466Z"
+    },
+    {
+      "accion": "restaurar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "objetivo": "10.10.10.20",
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T02:43:11.216785Z"
+    },
+    {
+      "accion": "aislar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "modo_aprobacion": "auto_evaluador",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T025324254939Z-AISLAR",
+      "resultado": "aislado",
+      "timestamp": "2026-11-26T02:53:24.599317Z"
+    },
+    {
+      "accion": "restaurar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "objetivo": "10.10.10.20",
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T02:53:24.600132Z"
+    },
+    {
+      "accion": "aislar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "modo_aprobacion": "auto_evaluador",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T025332956655Z-AISLAR",
+      "resultado": "aislado",
+      "timestamp": "2026-11-26T02:55:15.949698Z"
+    },
+    {
+      "accion": "restaurar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "objetivo": "10.10.10.20",
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T02:55:15.951048Z"
+    },
+    {
+      "accion": "aislar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "modo_aprobacion": "auto_evaluador",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T025639927424Z-AISLAR",
+      "resultado": "aislado",
+      "timestamp": "2026-11-26T02:59:27.514321Z"
+    },
+    {
+      "accion": "restaurar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "objetivo": "10.10.10.20",
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T02:59:27.516352Z"
+    },
+    {
+      "accion": "aislar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "modo_aprobacion": "auto_evaluador",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T025736821672Z-AISLAR",
+      "resultado": "aislado",
+      "timestamp": "2026-11-26T02:59:54.203768Z"
+    },
+    {
+      "accion": "restaurar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "objetivo": "10.10.10.20",
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T02:59:54.205914Z"
+    },
+    {
+      "accion": "aislar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "modo_aprobacion": "auto_evaluador",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T025954709812Z-AISLAR",
+      "resultado": "aislado",
+      "timestamp": "2026-11-26T03:01:33.610470Z"
+    },
+    {
+      "accion": "restaurar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "objetivo": "10.10.10.20",
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T03:01:33.612819Z"
+    },
+    {
+      "accion": "aislar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "modo_aprobacion": "auto_evaluador",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T030134155338Z-AISLAR",
+      "resultado": "aislado",
+      "timestamp": "2026-11-26T03:03:15.605356Z"
+    },
+    {
+      "accion": "restaurar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "objetivo": "10.10.10.20",
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T03:03:15.607821Z"
+    }
+  ],
+  "hosts_aislados": [],
+  "hosts_permitidos": [
+    "10.10.10.20"
+  ],
+  "version": 1
+}
