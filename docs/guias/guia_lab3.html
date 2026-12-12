@@ -53,6 +53,21 @@
   summary{cursor:pointer;font-weight:600;color:var(--azul2)}
   details[open] summary{margin-bottom:10px}
   .q{font-weight:600;color:var(--azul)}
+  .figure{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:18px;margin:18px 0;
+          box-shadow:0 1px 4px rgba(16,42,67,.06)}
+  .figure figcaption{font-size:.85rem;color:#55606e;text-align:center;margin-top:10px}
+  .figure svg{display:block;width:100%;height:auto}
+  .graph-flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:18px 0}
+  .node{flex:1;min-width:130px;background:#fff;border:2px solid var(--azul2);border-radius:12px;
+        padding:14px 10px;text-align:center;position:relative;margin:6px}
+  .node .ico{font-size:1.8rem;display:block;margin-bottom:6px}
+  .node .t{font-weight:700;color:var(--azul);font-size:.95rem}
+  .node .d{font-size:.78rem;color:#55606e;margin-top:3px}
+  .node.loop{border-color:var(--acento);border-style:dashed}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .pill{display:flex;align-items:center;gap:8px;background:var(--gris);border:1px solid var(--borde);
+        border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:600;color:var(--azul)}
+  .pill .dot{width:12px;height:12px;border-radius:50%}
   .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
   .metric{background:#fff;border:1px solid var(--borde);border-top:4px solid var(--acento);
           border-radius:8px;padding:14px;text-align:center}
@@ -122,6 +137,35 @@
     siempre a la misma hora, con la misma duración — es lo que lo delata. El agente no
     busca "una llamada sospechosa": busca <strong>el patrón repetido</strong>.</p>
   </div>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 220" role="img" aria-label="Comparación visual entre tráfico normal y el latido del beacon">
+      <!-- eje -->
+      <line x1="40" y1="95" x2="740" y2="95" stroke="#c9d3df" stroke-width="1"/>
+      <line x1="40" y1="195" x2="740" y2="195" stroke="#c9d3df" stroke-width="1"/>
+      <text x="40" y="26" fill="#1d5a8a" font-size="14" font-weight="700">Tráfico normal (humano): irregular, impredecible</text>
+      <!-- picos irregulares -->
+      <g stroke="#2e7d4f" stroke-width="3">
+        <line x1="70" y1="95" x2="70" y2="55"/><line x1="138" y1="95" x2="138" y2="70"/>
+        <line x1="205" y1="95" x2="205" y2="48"/><line x1="250" y1="95" x2="250" y2="78"/>
+        <line x1="360" y1="95" x2="360" y2="60"/><line x1="470" y1="95" x2="470" y2="52"/>
+        <line x1="505" y1="95" x2="505" y2="74"/><line x1="610" y1="95" x2="610" y2="58"/>
+        <line x1="700" y1="95" x2="700" y2="66"/>
+      </g>
+      <text x="40" y="126" fill="#b3261e" font-size="14" font-weight="700">Beacon (intruso): puntual como un reloj ⏱</text>
+      <!-- picos regulares cada 70px -->
+      <g stroke="#b3261e" stroke-width="3">
+        <line x1="70" y1="195" x2="70" y2="150"/><line x1="140" y1="195" x2="140" y2="150"/>
+        <line x1="210" y1="195" x2="210" y2="150"/><line x1="280" y1="195" x2="280" y2="150"/>
+        <line x1="350" y1="195" x2="350" y2="150"/><line x1="420" y1="195" x2="420" y2="150"/>
+        <line x1="490" y1="195" x2="490" y2="150"/><line x1="560" y1="195" x2="560" y2="150"/>
+        <line x1="630" y1="195" x2="630" y2="150"/><line x1="700" y1="195" x2="700" y2="150"/>
+      </g>
+      <text x="40" y="214" fill="#8a97a6" font-size="11">tiempo →</text>
+    </svg>
+    <figcaption>Cada línea es una conexión. Abajo, el patrón perfectamente regular del
+      beacon salta a la vista: ese ritmo es la pista que el agente busca.</figcaption>
+  </figure>
   <div class="card">
     <h4>¿Por qué el IDS no lo ve?</h4>
     <p>Un IDS basado en firmas busca patrones conocidos de ataque dentro de cada
@@ -176,12 +220,12 @@
   <h2>4. El grafo de razonamiento (LangGraph)</h2>
   <p>El agente no es un solo prompt. Es un grafo de estados con un
   <strong>ciclo de refinamiento</strong>:</p>
-  <div class="flow">
-    <span class="step">plan</span><span class="arrow">→</span>
-    <span class="step">RAG</span><span class="arrow">→</span>
-    <span class="step">analizar</span><span class="arrow">→</span>
-    <span class="step">evaluar</span><span class="arrow">↺</span>
-    <span class="step">veredicto</span>
+  <div class="graph-flow">
+    <div class="node"><span class="ico">🧠</span><span class="t">plan</span><span class="d">formula una hipótesis</span></div>
+    <div class="node"><span class="ico">📚</span><span class="t">RAG</span><span class="d">consulta su manual</span></div>
+    <div class="node"><span class="ico">📊</span><span class="t">analizar</span><span class="d">mide el ritmo</span></div>
+    <div class="node loop"><span class="ico">🔁</span><span class="t">evaluar</span><span class="d">¿me falta info? → trae el DNS</span></div>
+    <div class="node"><span class="ico">🎯</span><span class="t">veredicto</span><span class="d">clasifica y fundamenta</span></div>
   </div>
   <table>
     <tr><th>Nodo</th><th>Qué hace</th></tr>

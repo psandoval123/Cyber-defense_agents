@@ -52,6 +52,23 @@
   summary{cursor:pointer;font-weight:600;color:var(--azul2)}
   details[open] summary{margin-bottom:10px}
   .q{font-weight:600;color:var(--azul)}
+  .figure{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:18px;margin:18px 0;
+          box-shadow:0 1px 4px rgba(16,42,67,.06)}
+  .figure figcaption{font-size:.85rem;color:#55606e;text-align:center;margin-top:10px}
+  .figure svg{display:block;width:100%;height:auto}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  .agent{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:16px;text-align:center}
+  .agent .av{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;
+             justify-content:center;font-size:1.6rem;color:#fff}
+  .agent h4{margin:0 0 6px;color:var(--azul)}
+  .agent p{font-size:.86rem;color:#43505f;margin:0}
+  .conductor{background:linear-gradient(135deg,var(--morado),var(--azul2));color:#fff;border-radius:14px;
+             padding:16px 18px;margin:16px 0;display:flex;gap:14px;align-items:center}
+  .conductor .ico{font-size:2rem}
+  .conductor b{color:#fff}
+  .gate{display:flex;align-items:center;gap:14px;background:#fff;border:2px dashed var(--rojo);
+        border-radius:14px;padding:16px;margin:16px 0}
+  .gate .lock{font-size:2.2rem}
   .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
   .metric{background:#fff;border:1px solid var(--borde);border-top:4px solid var(--verde);
           border-radius:8px;padding:14px;text-align:center}
@@ -122,12 +139,43 @@
   <h2>2. La cadena de ataque sintética</h2>
   <p>El escenario representa una secuencia completa. No se ejecutan ataques reales:
   solo se escribe telemetría sintética reproducible.</p>
-  <div class="chain">
-    <div class="stage"><b>1. Reconocimiento</b><br>Escaneo multipuerto al servidor web.<br><code>T1046</code></div>
-    <div class="stage"><b>2. Acceso inicial</b><br>Acceso anómalo a la aplicación.<br><code>T1190</code></div>
-    <div class="stage"><b>3. Comando y control</b><br>Beacon HTTPS periódico al C2.<br><code>T1071.001</code></div>
-    <div class="stage"><b>4. Exfiltración</b><br>Transferencia de volumen alto por el mismo canal.<br><code>T1041</code></div>
-  </div>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 170" role="img" aria-label="Las cuatro etapas del ataque como un robo">
+      <defs>
+        <marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="#e8871e"/>
+        </marker>
+      </defs>
+      <!-- flechas conectoras -->
+      <g stroke="#e8871e" stroke-width="3" marker-end="url(#ar)">
+        <line x1="178" y1="70" x2="196" y2="70"/>
+        <line x1="366" y1="70" x2="384" y2="70"/>
+        <line x1="554" y1="70" x2="572" y2="70"/>
+      </g>
+      <!-- 4 etapas -->
+      <g font-family="sans-serif" text-anchor="middle">
+        <g><circle cx="90" cy="70" r="34" fill="#f3eefa" stroke="#5b3a86" stroke-width="2"/>
+          <text x="90" y="64" font-size="24">🚪</text>
+          <text x="90" y="128" font-size="13" font-weight="700" fill="#5b3a86">1. Tanteo</text>
+          <text x="90" y="146" font-size="11" fill="#8a97a6">T1046</text></g>
+        <g><circle cx="278" cy="70" r="34" fill="#f3eefa" stroke="#5b3a86" stroke-width="2"/>
+          <text x="278" y="64" font-size="24">🔓</text>
+          <text x="278" y="128" font-size="13" font-weight="700" fill="#5b3a86">2. Entrada</text>
+          <text x="278" y="146" font-size="11" fill="#8a97a6">T1190</text></g>
+        <g><circle cx="466" cy="70" r="34" fill="#f3eefa" stroke="#5b3a86" stroke-width="2"/>
+          <text x="466" y="64" font-size="24">📡</text>
+          <text x="466" y="128" font-size="13" font-weight="700" fill="#5b3a86">3. Control</text>
+          <text x="466" y="146" font-size="11" fill="#8a97a6">T1071.001</text></g>
+        <g><circle cx="654" cy="70" r="34" fill="#fdeeee" stroke="#b3261e" stroke-width="2"/>
+          <text x="654" y="64" font-size="24">📦</text>
+          <text x="654" y="128" font-size="13" font-weight="700" fill="#b3261e">4. Robo</text>
+          <text x="654" y="146" font-size="11" fill="#8a97a6">T1041</text></g>
+      </g>
+    </svg>
+    <figcaption>El ataque es como un robo: rodear la casa, entrar, avisar a los cómplices
+      y sacar lo valioso. El agente debe entender que las 4 pistas son <b>el mismo robo</b>.</figcaption>
+  </figure>
   <div class="card warn">
     <h4>Honestidad en el alcance</h4>
     <p>T1190 se representa como comportamiento <strong>compatible</strong> con abuso de
@@ -163,11 +211,33 @@
 
 <section id="agentes">
   <h2>4. Los tres agentes especializados</h2>
+  <div class="conductor">
+    <span class="ico">🎼</span>
+    <div><b>Director de orquesta (supervisor)</b><br>
+    Coordina a los tres agentes con reglas fijas y mantiene un expediente compartido del caso.</div>
+  </div>
+  <div class="team">
+    <div class="agent">
+      <div class="av" style="background:#1d5a8a">🔍</div>
+      <h4>Triage</h4>
+      <p>Recibe la alarma y decide si investigar. <em>(reutiliza Lab 1)</em></p>
+    </div>
+    <div class="agent">
+      <div class="av" style="background:#2e7d4f">🎯</div>
+      <h4>Hunting</h4>
+      <p>Sigue las pistas, halla al intruso y reconstruye el ataque. <em>(reutiliza Lab 3)</em></p>
+    </div>
+    <div class="agent">
+      <div class="av" style="background:#b3261e">🛡️</div>
+      <h4>Respuesta</h4>
+      <p>Propone aislar la máquina infectada. <em>(reutiliza Lab 2)</em></p>
+    </div>
+  </div>
   <table>
-    <tr><th>Agente</th><th>Entrada</th><th>Salida</th><th>Reutiliza</th></tr>
-    <tr><td><strong>Triage</strong></td><td>Alertas iniciales</td><td>Prioridad, tipo, decisión investigar/descartar</td><td>Lab 1</td></tr>
-    <tr><td><strong>Hunting</strong></td><td>Caso + host pivote</td><td>Host comprometido, C2, transferencia, técnicas</td><td>Lab 3</td></tr>
-    <tr><td><strong>Respuesta</strong></td><td>Hallazgos confirmados</td><td>Orden de aislamiento (pendiente de aprobación)</td><td>Lab 2</td></tr>
+    <tr><th>Agente</th><th>Entrada</th><th>Salida</th></tr>
+    <tr><td><strong>Triage</strong></td><td>Alertas iniciales</td><td>Prioridad, tipo, decisión investigar/descartar</td></tr>
+    <tr><td><strong>Hunting</strong></td><td>Caso + host pivote</td><td>Host comprometido, C2, transferencia, técnicas</td></tr>
+    <tr><td><strong>Respuesta</strong></td><td>Hallazgos confirmados</td><td>Orden de aislamiento (pendiente de aprobación)</td></tr>
   </table>
   <div class="card ok">
     <h4>El LLM no puede cambiar lo importante</h4>
@@ -187,6 +257,15 @@
   → COMPUERTA DE APROBACIÓN  (se detiene aquí)
      ├─ rechazada → cierre sin ejecutar
      └─ aprobada  → ejecutar → verificar → informe</code></pre>
+  <div class="gate">
+    <span class="lock">🔒</span>
+    <div>
+      <strong style="color:#b3261e">El botón de dos llaves</strong><br>
+      La IA <b>propone</b> el bloqueo, pero la acción queda <b>trabada</b> hasta que una
+      persona la autoriza. Como un misil que necesita dos llaves giradas a la vez: ni el
+      agente ni el humano pueden actuar solos en la decisión de impacto.
+    </div>
+  </div>
   <div class="card key">
     <h4>La compuerta es inquebrantable</h4>
     <p>El flujo <strong>siempre</strong> se detiene antes de contener. Un fallo del LLM no

@@ -75,6 +75,9 @@
   .stage .step{font-size:.72rem;color:#8a97a6;font-weight:700}
   .stage b{color:var(--morado);display:block;margin:3px 0}
   .stage p{font-size:.85rem;color:#43505f;line-height:1.4}
+  .svgwrap{background:#fff;border:1px solid #d7dde5;border-radius:12px;padding:14px;margin:12px 0}
+  .svgwrap svg{display:block;width:100%;height:auto}
+  .svgcap{font-size:.85rem;color:#55606e;text-align:center;margin-top:8px}
 
   .hud{position:fixed;bottom:14px;right:18px;display:flex;gap:10px;align-items:center;z-index:50}
   .hud button{background:var(--azul2);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:1rem;cursor:pointer}
@@ -96,6 +99,16 @@
 
   <!-- 1 -->
   <section class="slide title active">
+    <svg viewBox="0 0 120 120" width="96" height="96" style="margin-bottom:18px" role="img" aria-label="Escudo de defensa con IA">
+      <path d="M60 8 L104 24 V58 C104 86 84 104 60 114 C36 104 16 86 16 58 V24 Z"
+            fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="3"/>
+      <circle cx="60" cy="56" r="16" fill="none" stroke="#e8871e" stroke-width="4"/>
+      <circle cx="60" cy="56" r="4" fill="#e8871e"/>
+      <line x1="60" y1="40" x2="60" y2="30" stroke="#fff" stroke-width="3"/>
+      <line x1="60" y1="72" x2="60" y2="82" stroke="#fff" stroke-width="3"/>
+      <line x1="44" y1="56" x2="34" y2="56" stroke="#fff" stroke-width="3"/>
+      <line x1="76" y1="56" x2="86" y2="56" stroke="#fff" stroke-width="3"/>
+    </svg>
     <h1>Agentes Inteligentes<br>en Ciberdefensa</h1>
     <p>Programas de inteligencia artificial que ayudan a<br><b>detectar, investigar y responder</b> a ataques informáticos</p>
     <div class="meta">Proyecto de pasantía · 4 laboratorios reproducibles con evidencia real<br>
@@ -233,7 +246,29 @@
       <b>siempre con el mismo ritmo, como un reloj</b>, descubre que algo raro pasa. Ese
       "ritmo de reloj" es lo que delata al intruso.</p>
     </div>
-    <div class="box warn" style="margin-top:12px">
+    <div class="svgwrap">
+      <svg viewBox="0 0 820 150" role="img" aria-label="Tráfico normal irregular arriba y beacon regular abajo">
+        <text x="20" y="20" fill="#2e7d4f" font-size="14" font-weight="700">Tráfico normal: irregular 🙂</text>
+        <g stroke="#2e7d4f" stroke-width="4" stroke-linecap="round">
+          <line x1="60" y1="60" x2="60" y2="32"/><line x1="130" y1="60" x2="130" y2="44"/>
+          <line x1="210" y1="60" x2="210" y2="28"/><line x1="255" y1="60" x2="255" y2="48"/>
+          <line x1="380" y1="60" x2="380" y2="36"/><line x1="500" y1="60" x2="500" y2="30"/>
+          <line x1="540" y1="60" x2="540" y2="46"/><line x1="660" y1="60" x2="660" y2="34"/>
+          <line x1="760" y1="60" x2="760" y2="42"/>
+        </g>
+        <text x="20" y="98" fill="#b3261e" font-size="14" font-weight="700">Beacon del intruso: ritmo de reloj ⏱</text>
+        <g stroke="#b3261e" stroke-width="4" stroke-linecap="round">
+          <line x1="60" y1="140" x2="60" y2="112"/><line x1="135" y1="140" x2="135" y2="112"/>
+          <line x1="210" y1="140" x2="210" y2="112"/><line x1="285" y1="140" x2="285" y2="112"/>
+          <line x1="360" y1="140" x2="360" y2="112"/><line x1="435" y1="140" x2="435" y2="112"/>
+          <line x1="510" y1="140" x2="510" y2="112"/><line x1="585" y1="140" x2="585" y2="112"/>
+          <line x1="660" y1="140" x2="660" y2="112"/><line x1="735" y1="140" x2="735" y2="112"/>
+        </g>
+      </svg>
+      <div class="svgcap">Cada línea es una conexión. El patrón perfectamente regular de
+        abajo es lo que delata al intruso.</div>
+    </div>
+    <div class="box warn">
       <h3>La trampa del laboratorio</h3>
       <p>Hay un tráfico legítimo (sincronizar la hora, el <b>NTP</b>) que es <b>todavía más
       puntual</b> que el intruso. Si el agente fuera tonto y dijera "el más puntual es el
@@ -302,15 +337,34 @@
     <h2 class="t">Lab 4 · La historia del ataque (4 etapas)</h2>
     <p class="lead">El escenario cuenta un ataque completo, paso a paso. Cada etapa tiene
       una etiqueta estándar de la industria (<span class="tag">MITRE ATT&amp;CK</span>).</p>
-    <div class="chain">
-      <div class="stage"><div class="step">ETAPA 1 · T1046</div><b>Tanteo</b>
-        <p>El atacante prueba las "puertas" del servidor para ver cuáles están abiertas.</p></div>
-      <div class="stage"><div class="step">ETAPA 2 · T1190</div><b>Entrada</b>
-        <p>Aprovecha una debilidad de la aplicación web para meterse.</p></div>
-      <div class="stage"><div class="step">ETAPA 3 · T1071</div><b>Control</b>
-        <p>La máquina infectada empieza a "llamar a casa" (el latido del Lab 3).</p></div>
-      <div class="stage"><div class="step">ETAPA 4 · T1041</div><b>Robo</b>
-        <p>Intenta sacar una gran cantidad de datos por ese mismo canal.</p></div>
+    <div class="svgwrap">
+      <svg viewBox="0 0 820 160" role="img" aria-label="Las cuatro etapas del ataque como un robo a una casa">
+        <defs><marker id="arP" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="#e8871e"/></marker></defs>
+        <g stroke="#e8871e" stroke-width="3" marker-end="url(#arP)">
+          <line x1="190" y1="62" x2="212" y2="62"/><line x1="398" y1="62" x2="420" y2="62"/>
+          <line x1="606" y1="62" x2="628" y2="62"/>
+        </g>
+        <g text-anchor="middle" font-family="sans-serif">
+          <g><circle cx="96" cy="62" r="38" fill="#f3eefa" stroke="#5b3a86" stroke-width="2"/>
+            <text x="96" y="55" font-size="28">🚪</text>
+            <text x="96" y="122" font-size="14" font-weight="700" fill="#5b3a86">1 · Tanteo</text>
+            <text x="96" y="142" font-size="11" fill="#8a97a6">T1046 · prueban las puertas</text></g>
+          <g><circle cx="304" cy="62" r="38" fill="#f3eefa" stroke="#5b3a86" stroke-width="2"/>
+            <text x="304" y="55" font-size="28">🔓</text>
+            <text x="304" y="122" font-size="14" font-weight="700" fill="#5b3a86">2 · Entrada</text>
+            <text x="304" y="142" font-size="11" fill="#8a97a6">T1190 · entran</text></g>
+          <g><circle cx="512" cy="62" r="38" fill="#f3eefa" stroke="#5b3a86" stroke-width="2"/>
+            <text x="512" y="55" font-size="28">📡</text>
+            <text x="512" y="122" font-size="14" font-weight="700" fill="#5b3a86">3 · Control</text>
+            <text x="512" y="142" font-size="11" fill="#8a97a6">T1071 · llaman a casa</text></g>
+          <g><circle cx="720" cy="62" r="38" fill="#fdeeee" stroke="#b3261e" stroke-width="2"/>
+            <text x="720" y="55" font-size="28">📦</text>
+            <text x="720" y="122" font-size="14" font-weight="700" fill="#b3261e">4 · Robo</text>
+            <text x="720" y="142" font-size="11" fill="#8a97a6">T1041 · sacan datos</text></g>
+        </g>
+      </svg>
+      <div class="svgcap">El agente debe unir las 4 pistas y entender que son <b>el mismo robo</b>.</div>
     </div>
     <div class="box analogy" style="margin-top:8px">
       <h3>Como un robo a una casa</h3>
@@ -403,11 +457,26 @@
         <p>Si la IA falla o responde mal, el sistema usa una <b>respuesta segura por
         defecto</b> y nunca se salta la aprobación.</p></div>
     </div>
-    <div class="box analogy" style="margin-top:16px">
-      <h3>Como una calculadora con asistente</h3>
-      <p>La <b>calculadora</b> (código fijo) da el número exacto; el <b>asistente</b> (la IA)
-      te lo explica en palabras. Si el asistente se confunde al explicar, el número sigue
-      siendo correcto.</p>
+    <div class="svgwrap" style="margin-top:16px">
+      <svg viewBox="0 0 820 130" role="img" aria-label="Reparto de tareas entre código fijo e inteligencia artificial">
+        <g font-family="sans-serif">
+          <rect x="40" y="25" width="330" height="80" rx="12" fill="#eef6f0" stroke="#2e7d4f" stroke-width="2"/>
+          <text x="70" y="58" font-size="30">🧮</text>
+          <text x="118" y="52" font-size="15" font-weight="700" fill="#2e7d4f">CÓDIGO FIJO</text>
+          <text x="118" y="74" font-size="12" fill="#43505f">Los números y las decisiones</text>
+          <text x="118" y="92" font-size="12" fill="#43505f">exactas. No se equivoca.</text>
+
+          <text x="392" y="72" font-size="26" fill="#8a97a6">+</text>
+
+          <rect x="450" y="25" width="330" height="80" rx="12" fill="#f3eefa" stroke="#5b3a86" stroke-width="2"/>
+          <text x="480" y="58" font-size="30">🤖</text>
+          <text x="528" y="52" font-size="15" font-weight="700" fill="#5b3a86">LA IA (asistente)</text>
+          <text x="528" y="74" font-size="12" fill="#43505f">Explica y redacta en palabras.</text>
+          <text x="528" y="92" font-size="12" fill="#43505f">Si falla, el número sigue bien.</text>
+        </g>
+      </svg>
+      <div class="svgcap"><b>Calculadora + asistente:</b> la calculadora da el número; el
+        asistente lo explica. Separar ambos es lo que evita que la IA "invente".</div>
     </div>
   </section>
 
