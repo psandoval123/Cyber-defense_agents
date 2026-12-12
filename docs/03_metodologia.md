@@ -45,6 +45,8 @@ Los agentes se diseñarán con tareas acotadas y herramientas explícitas:
 - **Triage:** priorizar y resumir alertas con referencias a eventos fuente.
 - **Respuesta:** proponer o ejecutar respuestas simuladas con autorización y registro.
 - **Hunting:** formular hipótesis, consultar eventos y devolver evidencias.
+- **Supervisor multiagente:** coordinar triage, hunting y respuesta mediante un
+  estado compartido, rutas explícitas y aprobación antes de acciones de impacto.
 
 Cada agente deberá registrar:
 

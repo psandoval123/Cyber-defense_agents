@@ -1,0 +1,469 @@
+{
+  "aprobacion": {
+    "actor": "evaluador-cli",
+    "decision": "aprobada",
+    "modo": "auto_evaluador",
+    "objetivo": "10.10.10.20",
+    "orden_id": "ORD-20261126T025332956655Z-AISLAR",
+    "timestamp": "2026-11-26T02:55:15.949297Z"
+  },
+  "c2": {
+    "dominio": "cdn-sync-telemetry.net",
+    "ip": "192.0.2.66"
+  },
+  "caso_id": "CASO-20261126T025332956655Z",
+  "contencion": {
+    "aplicacion": {
+      "accion": "aislar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "modo_aprobacion": "auto_evaluador",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T025332956655Z-AISLAR",
+      "resultado": "aislado",
+      "timestamp": "2026-11-26T02:55:15.949698Z"
+    },
+    "objetivo": "10.10.10.20",
+    "orden_id": "ORD-20261126T025332956655Z-AISLAR",
+    "rollback": {
+      "accion": "restaurar_host",
+      "actor": "evaluador-cli",
+      "cambio_aplicado": true,
+      "objetivo": "10.10.10.20",
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T02:55:15.951048Z"
+    },
+    "rollback_disponible": false,
+    "verificacion": {
+      "aislado": true,
+      "conectividad_simulada": "bloqueada",
+      "host": "10.10.10.20",
+      "timestamp": "2026-11-26T02:55:15.950902Z"
+    },
+    "verificacion_rollback": {
+      "aislado": false,
+      "conectividad_simulada": "disponible",
+      "host": "10.10.10.20",
+      "timestamp": "2026-11-26T02:55:15.952019Z"
+    }
+  },
+  "errores": [
+    {
+      "agente": "hunting",
+      "detalle": "JSONDecodeError: Expecting ',' delimiter: line 22 column 153 (char 1344)",
+      "tipo": "llm_fallback"
+    }
+  ],
+  "estado": "rollback_completo",
+  "fin_orquestacion": "2026-11-26T02:55:15.943082Z",
+  "hipotesis": [
+    "El host 10.10.10.20 pudo continuar la cadena mediante un canal periódico hacia 192.0.2.66."
+  ],
+  "host_comprometido": "10.10.10.20",
+  "hunting": {
+    "c2_dominio": "cdn-sync-telemetry.net",
+    "c2_ip": "192.0.2.66",
+    "confianza": 1.0,
+    "decision": "escalar_respuesta",
+    "etapas": [
+      {
+        "attack_id": "T1046",
+        "detectada": true,
+        "evidence_ids": [
+          "ALT-RECON-001",
+          "NET-RECON-001",
+          "NET-RECON-002",
+          "NET-RECON-003",
+          "NET-RECON-004",
+          "NET-RECON-005",
+          "NET-RECON-006",
+          "NET-RECON-007",
+          "NET-RECON-008",
+          "NET-RECON-009",
+          "NET-RECON-010"
+        ],
+        "nombre": "reconocimiento"
+      },
+      {
+        "attack_id": "T1190",
+        "certeza": "compatible",
+        "detectada": true,
+        "evidence_ids": [
+          "APP-IMPORT-001",
+          "APP-PROCESS-001"
+        ],
+        "nombre": "acceso_inicial"
+      },
+      {
+        "attack_id": "T1071.001",
+        "detectada": true,
+        "evidence_ids": [
+          "NET-BEACON-001",
+          "NET-TRANSFER-001",
+          "DNS-C2-001"
+        ],
+        "nombre": "comando_y_control"
+      },
+      {
+        "attack_id": "T1041",
+        "certeza": "intento_compatible",
+        "detectada": true,
+        "evidence_ids": [
+          "NET-TRANSFER-001"
+        ],
+        "nombre": "exfiltracion"
+      }
+    ],
+    "evidence_ids": [
+      "ALT-RECON-001",
+      "APP-IMPORT-001",
+      "APP-PROCESS-001",
+      "DNS-C2-001",
+      "NET-BEACON-001",
+      "NET-RECON-001",
+      "NET-RECON-002",
+      "NET-RECON-003",
+      "NET-RECON-004",
+      "NET-RECON-005",
+      "NET-RECON-006",
+      "NET-RECON-007",
+      "NET-RECON-008",
+      "NET-RECON-009",
+      "NET-RECON-010",
+      "NET-TRANSFER-001"
+    ],
+    "fuentes_conocimiento": [
+      "hunting_beaconing.md",
+      "exfiltracion_c2.md",
+      "attack_cadena.md"
+    ],
+    "hipotesis": "El host 10.10.10.20 pudo continuar la cadena mediante un canal periódico hacia 192.0.2.66.",
+    "host_comprometido": "10.10.10.20",
+    "llm_fallback": true,
+    "resumen": "La correlación encontró 4/4 etapas y 16 referencias de evidencia.",
+    "tecnicas_attack": [
+      "T1046",
+      "T1190",
+      "T1071.001",
+      "T1041"
+    ],
+    "transferencias": [
+      {
+        "dst_ip": "192.0.2.66",
+        "dst_port": 443,
+        "event_id": "NET-TRANSFER-001",
+        "orig_bytes": 1850000,
+        "src_ip": "10.10.10.20",
+        "timestamp": "2026-12-01T14:37:30Z",
+        "umbral_bytes": 500000
+      }
+    ]
+  },
+  "indicadores": [
+    {
+      "rol": "posible_comprometido",
+      "tipo": "host",
+      "valor": "10.10.10.20"
+    },
+    {
+      "rol": "posible_c2",
+      "tipo": "ip",
+      "valor": "192.0.2.66"
+    },
+    {
+      "rol": "posible_c2",
+      "tipo": "dominio",
+      "valor": "cdn-sync-telemetry.net"
+    }
+  ],
+  "inicio_ejecucion": "2026-11-26T02:53:32.962101Z",
+  "iteraciones_hunting": 1,
+  "modo_modelo": "ollama",
+  "motor_orquestacion": "langgraph",
+  "nivel_confianza": 1.0,
+  "respuesta": {
+    "decision": "solicitar_aprobacion",
+    "fuentes_conocimiento": [
+      "politica_contencion.md"
+    ],
+    "llm_fallback": false,
+    "orden": {
+      "accion": "aislar_host",
+      "estado": "aplicada",
+      "evidence_ids": [
+        "ALT-RECON-001",
+        "APP-IMPORT-001",
+        "APP-PROCESS-001",
+        "DNS-C2-001",
+        "NET-BEACON-001",
+        "NET-RECON-001",
+        "NET-RECON-002",
+        "NET-RECON-003",
+        "NET-RECON-004",
+        "NET-RECON-005",
+        "NET-RECON-006",
+        "NET-RECON-007",
+        "NET-RECON-008",
+        "NET-RECON-009",
+        "NET-RECON-010",
+        "NET-TRANSFER-001"
+      ],
+      "impacto": "El aislamiento puede tener un impacto significativo en la seguridad de la red, ya que puede evitar la propagación de malware o ataques maliciosos. Sin embargo, también puede causar interrupciones en los servicios y aplicaciones, lo que puede afectar la productividad y la disponibilidad del sistema.",
+      "motivo": "El objetivo es aislar un sistema con evidencia referenciada y confianza suficiente, lo cual requiere una acción idempotente con rollback para restaurar el estado original.",
+      "objetivo": "10.10.10.20",
+      "orden_id": "ORD-20261126T025332956655Z-AISLAR",
+      "requiere_aprobacion": true,
+      "rollback": {
+        "accion": "restaurar_host",
+        "objetivo": "10.10.10.20"
+      }
+    }
+  },
+  "run_id": "20261126T025332956655Z",
+  "tecnicas_attack": [
+    "T1046",
+    "T1190",
+    "T1071.001",
+    "T1041"
+  ],
+  "tiempo_orquestacion_s": 102.98,
+  "timeline": [
+    {
+      "agente": "triage",
+      "etapa": "reconocimiento",
+      "evidence_ids": [
+        "ALT-RECON-001",
+        "NET-RECON-001",
+        "NET-RECON-002",
+        "NET-RECON-003",
+        "NET-RECON-004",
+        "NET-RECON-005",
+        "NET-RECON-006",
+        "NET-RECON-007",
+        "NET-RECON-008",
+        "NET-RECON-009",
+        "NET-RECON-010"
+      ],
+      "timestamp": "2026-12-01T14:02:12Z"
+    },
+    {
+      "agente": "hunting",
+      "attack_id": "T1190",
+      "etapa": "acceso_inicial",
+      "evidence_ids": [
+        "APP-IMPORT-001",
+        "APP-PROCESS-001"
+      ],
+      "timestamp": null
+    },
+    {
+      "agente": "hunting",
+      "attack_id": "T1071.001",
+      "etapa": "comando_y_control",
+      "evidence_ids": [
+        "NET-BEACON-001",
+        "NET-TRANSFER-001",
+        "DNS-C2-001"
+      ],
+      "timestamp": null
+    },
+    {
+      "agente": "hunting",
+      "attack_id": "T1041",
+      "etapa": "exfiltracion",
+      "evidence_ids": [
+        "NET-TRANSFER-001"
+      ],
+      "timestamp": null
+    }
+  ],
+  "traza": [
+    {
+      "accion": "clasificar_alerta",
+      "agente": "triage",
+      "detalle": {
+        "decision": "investigar",
+        "prioridad": "alta"
+      },
+      "evidencia": [
+        "ALT-RECON-001",
+        "NET-RECON-001",
+        "NET-RECON-002",
+        "NET-RECON-003",
+        "NET-RECON-004",
+        "NET-RECON-005",
+        "NET-RECON-006",
+        "NET-RECON-007",
+        "NET-RECON-008",
+        "NET-RECON-009",
+        "NET-RECON-010"
+      ],
+      "resultado": "ok",
+      "timestamp": "2026-11-26T02:53:54.655397Z"
+    },
+    {
+      "accion": "correlacionar_cadena",
+      "agente": "hunting",
+      "detalle": {
+        "confianza": 1.0,
+        "decision": "escalar_respuesta",
+        "etapas_detectadas": 4
+      },
+      "evidencia": [
+        "ALT-RECON-001",
+        "APP-IMPORT-001",
+        "APP-PROCESS-001",
+        "DNS-C2-001",
+        "NET-BEACON-001",
+        "NET-RECON-001",
+        "NET-RECON-002",
+        "NET-RECON-003",
+        "NET-RECON-004",
+        "NET-RECON-005",
+        "NET-RECON-006",
+        "NET-RECON-007",
+        "NET-RECON-008",
+        "NET-RECON-009",
+        "NET-RECON-010",
+        "NET-TRANSFER-001"
+      ],
+      "resultado": "ok",
+      "timestamp": "2026-11-26T02:54:56.251604Z"
+    },
+    {
+      "accion": "proponer_aislamiento",
+      "agente": "respuesta",
+      "detalle": {
+        "objetivo": "10.10.10.20",
+        "orden_id": "ORD-20261126T025332956655Z-AISLAR",
+        "requiere_aprobacion": true
+      },
+      "evidencia": [
+        "ALT-RECON-001",
+        "APP-IMPORT-001",
+        "APP-PROCESS-001",
+        "DNS-C2-001",
+        "NET-BEACON-001",
+        "NET-RECON-001",
+        "NET-RECON-002",
+        "NET-RECON-003",
+        "NET-RECON-004",
+        "NET-RECON-005",
+        "NET-RECON-006",
+        "NET-RECON-007",
+        "NET-RECON-008",
+        "NET-RECON-009",
+        "NET-RECON-010",
+        "NET-TRANSFER-001"
+      ],
+      "resultado": "ok",
+      "timestamp": "2026-11-26T02:55:15.942140Z"
+    },
+    {
+      "accion": "compuerta_aprobacion",
+      "agente": "supervisor",
+      "detalle": {
+        "objetivo": "10.10.10.20",
+        "orden_id": "ORD-20261126T025332956655Z-AISLAR"
+      },
+      "evidencia": [
+        "ALT-RECON-001",
+        "APP-IMPORT-001",
+        "APP-PROCESS-001",
+        "DNS-C2-001",
+        "NET-BEACON-001",
+        "NET-RECON-001",
+        "NET-RECON-002",
+        "NET-RECON-003",
+        "NET-RECON-004",
+        "NET-RECON-005",
+        "NET-RECON-006",
+        "NET-RECON-007",
+        "NET-RECON-008",
+        "NET-RECON-009",
+        "NET-RECON-010",
+        "NET-TRANSFER-001"
+      ],
+      "resultado": "pausa",
+      "timestamp": "2026-11-26T02:55:15.942625Z"
+    },
+    {
+      "accion": "aplicar_aislamiento",
+      "agente": "control",
+      "detalle": {
+        "objetivo": "10.10.10.20",
+        "orden_id": "ORD-20261126T025332956655Z-AISLAR"
+      },
+      "evidencia": [
+        "ALT-RECON-001",
+        "APP-IMPORT-001",
+        "APP-PROCESS-001",
+        "DNS-C2-001",
+        "NET-BEACON-001",
+        "NET-RECON-001",
+        "NET-RECON-002",
+        "NET-RECON-003",
+        "NET-RECON-004",
+        "NET-RECON-005",
+        "NET-RECON-006",
+        "NET-RECON-007",
+        "NET-RECON-008",
+        "NET-RECON-009",
+        "NET-RECON-010",
+        "NET-TRANSFER-001"
+      ],
+      "resultado": "ok",
+      "timestamp": "2026-11-26T02:55:15.950914Z"
+    },
+    {
+      "accion": "verificar_aislamiento",
+      "agente": "control",
+      "detalle": {
+        "objetivo": "10.10.10.20"
+      },
+      "evidencia": [],
+      "resultado": "confirmado",
+      "timestamp": "2026-11-26T02:55:15.950919Z"
+    },
+    {
+      "accion": "rollback",
+      "agente": "control",
+      "detalle": {
+        "actor": "evaluador-cli",
+        "objetivo": "10.10.10.20"
+      },
+      "evidencia": [],
+      "resultado": "restaurado",
+      "timestamp": "2026-11-26T02:55:15.952029Z"
+    }
+  ],
+  "triage": {
+    "decision": "investigar",
+    "dst_ip": "10.10.10.20",
+    "evidence_ids": [
+      "ALT-RECON-001",
+      "NET-RECON-001",
+      "NET-RECON-002",
+      "NET-RECON-003",
+      "NET-RECON-004",
+      "NET-RECON-005",
+      "NET-RECON-006",
+      "NET-RECON-007",
+      "NET-RECON-008",
+      "NET-RECON-009",
+      "NET-RECON-010"
+    ],
+    "fuentes_conocimiento": [
+      "triage_reconocimiento.md",
+      "attack_cadena.md"
+    ],
+    "llm_fallback": false,
+    "prioridad": "alta",
+    "resumen": "Alerta de escaneo multipuerto con origen 198.51.100.23, consultando varios servicios de un activo en una ventana corta, relacionada con T1046 (Network Service Discovery) y priorizada por el playbook de triage de reconocimiento.",
+    "src_ip": "198.51.100.23",
+    "tecnicas_attack": [
+      "T1046"
+    ],
+    "tipo": "attempted-recon"
+  }
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de estudio — Lab 4: Respuesta multiagente</title>
+<style>
+  :root{
+    --azul:#123c69; --azul2:#1d5a8a; --acento:#e8871e; --verde:#2e7d4f;
+    --rojo:#b3261e; --morado:#5b3a86; --gris:#f4f6f9; --borde:#d7dde5; --texto:#1f2a37;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--texto);line-height:1.6;background:#fff}
+  header{background:linear-gradient(135deg,var(--morado),var(--azul2));color:#fff;padding:40px 24px}
+  header .wrap{max-width:920px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:1.9rem}
+  header p{margin:0;opacity:.9}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+         padding:3px 10px;border-radius:999px;font-size:.8rem;margin-top:12px}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--borde);z-index:10}
+  nav .wrap{max-width:920px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:14px}
+  nav a{color:var(--azul2);text-decoration:none;font-size:.9rem;font-weight:600}
+  nav a:hover{text-decoration:underline}
+  main{max-width:920px;margin:0 auto;padding:24px}
+  section{margin:34px 0;scroll-margin-top:60px}
+  h2{color:var(--azul);border-bottom:3px solid var(--acento);padding-bottom:6px;font-size:1.4rem}
+  h3{color:var(--azul2);margin-top:26px}
+  code{background:var(--gris);padding:2px 6px;border-radius:4px;font-size:.9em;
+       font-family:"SF Mono",Menlo,Consolas,monospace}
+  pre{background:#0f1b2d;color:#e6edf3;padding:16px;border-radius:8px;overflow:auto;
+      font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.85rem}
+  pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem}
+  th,td{border:1px solid var(--borde);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--azul);color:#fff}
+  tr:nth-child(even) td{background:var(--gris)}
+  .card{background:var(--gris);border:1px solid var(--borde);border-left:5px solid var(--azul2);
+        border-radius:8px;padding:16px 18px;margin:16px 0}
+  .card.ok{border-left-color:var(--verde)}
+  .card.warn{border-left-color:var(--acento)}
+  .card.key{border-left-color:var(--rojo)}
+  .card h4{margin:0 0 8px;color:var(--azul)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;font-size:.88rem}
+  .flow .step{background:#fff;border:2px solid var(--azul2);color:var(--azul);
+              padding:8px 12px;border-radius:8px;font-weight:600}
+  .flow .step.human{border-color:var(--rojo);color:var(--rojo)}
+  .flow .arrow{color:var(--acento);font-weight:700;font-size:1.2rem}
+  details{background:var(--gris);border:1px solid var(--borde);border-radius:8px;padding:10px 16px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--azul2)}
+  details[open] summary{margin-bottom:10px}
+  .q{font-weight:600;color:var(--azul)}
+  .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+  .metric{background:#fff;border:1px solid var(--borde);border-top:4px solid var(--verde);
+          border-radius:8px;padding:14px;text-align:center}
+  .metric .n{font-size:1.6rem;font-weight:800;color:var(--azul)}
+  .metric .l{font-size:.8rem;color:#55606e}
+  .chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}
+  .chain .stage{background:#fff;border:1px solid var(--borde);border-top:4px solid var(--morado);
+                border-radius:8px;padding:12px}
+  .chain .stage b{color:var(--morado)}
+  footer{border-top:1px solid var(--borde);padding:24px;text-align:center;color:#6b7280;font-size:.85rem}
+  @media print{nav{display:none}header{padding:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Laboratorio 4 — Respuesta a incidentes multiagente</h1>
+    <p>Guía de estudio didáctica · Proyecto: Uso de Agentes Inteligentes en Ciberdefensa</p>
+    <span class="badge">Supervisor LangGraph · 3 agentes · Aprobación humana · Rollback</span>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#idea">1. Idea</a>
+  <a href="#cadena">2. La cadena</a>
+  <a href="#arquitectura">3. Arquitectura</a>
+  <a href="#agentes">4. Los 3 agentes</a>
+  <a href="#supervisor">5. Supervisor</a>
+  <a href="#control">6. Contención</a>
+  <a href="#metricas">7. Métricas</a>
+  <a href="#defensa">8. Defensa</a>
+  <a href="#glosario">9. Glosario</a>
+</div></nav>
+
+<main>
+
+<section id="idea">
+  <h2>1. La idea en una frase</h2>
+  <p>Los labs 1, 2 y 3 resolvían tareas <strong>separadas</strong>: detectar, contener,
+  cazar. El Lab 4 las hace <strong>colaborar</strong>. Un <strong>supervisor LangGraph</strong>
+  coordina tres agentes especializados sobre un mismo caso, de principio a fin.</p>
+  <div class="card key">
+    <h4>La pregunta de investigación</h4>
+    <p>¿Puede un sistema multiagente defensivo correlacionar una alerta inicial con
+    actividad posterior no alertada, proponer una contención correcta y ejecutar una
+    respuesta reversible <strong>bajo aprobación humana</strong>, sin inventar evidencia?</p>
+  </div>
+  <div class="card">
+    <h4>El aporte real (no es "más prompts")</h4>
+    <p>El valor está en <strong>separar responsabilidades</strong>, compartir evidencia
+    estructurada y mantener <strong>controles deterministas</strong> alrededor del modelo.
+    El LLM explica; no decide la acción de impacto por su cuenta.</p>
+  </div>
+</section>
+
+<section id="cadena">
+  <h2>2. La cadena de ataque sintética</h2>
+  <p>El escenario representa una secuencia completa. No se ejecutan ataques reales:
+  solo se escribe telemetría sintética reproducible.</p>
+  <div class="chain">
+    <div class="stage"><b>1. Reconocimiento</b><br>Escaneo multipuerto al servidor web.<br><code>T1046</code></div>
+    <div class="stage"><b>2. Acceso inicial</b><br>Acceso anómalo a la aplicación.<br><code>T1190</code></div>
+    <div class="stage"><b>3. Comando y control</b><br>Beacon HTTPS periódico al C2.<br><code>T1071.001</code></div>
+    <div class="stage"><b>4. Exfiltración</b><br>Transferencia de volumen alto por el mismo canal.<br><code>T1041</code></div>
+  </div>
+  <div class="card warn">
+    <h4>Honestidad en el alcance</h4>
+    <p>T1190 se representa como comportamiento <strong>compatible</strong> con abuso de
+    una aplicación expuesta; no se ejecuta explotación. La transferencia es un
+    <strong>intento compatible</strong> con T1041: los logs no prueban el contenido de
+    los datos. El informe conserva esa incertidumbre.</p>
+  </div>
+  <p>Para medir falsos positivos, el escenario también incluye tráfico web irregular,
+  NTP periódico legítimo, una alerta de baja prioridad no relacionada y hosts internos
+  limpios. El resultado correcto <strong>no</strong> es "marcar todo como malicioso".</p>
+</section>
+
+<section id="arquitectura">
+  <h2>3. Arquitectura</h2>
+  <div class="flow">
+    <span class="step">Telemetría</span><span class="arrow">→</span>
+    <span class="step">Supervisor</span><span class="arrow">→</span>
+    <span class="step">Triage</span><span class="arrow">→</span>
+    <span class="step">Hunting</span><span class="arrow">→</span>
+    <span class="step">Respuesta</span><span class="arrow">→</span>
+    <span class="step human">Aprobación humana</span><span class="arrow">→</span>
+    <span class="step">Contención + Rollback</span>
+  </div>
+  <div class="card">
+    <h4>El principio de diseño</h4>
+    <p>El supervisor aplica reglas de transición explícitas; no deja que los modelos
+    "conversen" libremente. Los analizadores (correlación, periodicidad) son
+    deterministas. El LLM resume e interpreta. La política de respuesta valida y exige
+    aprobación. El evaluador compara con el ground truth <strong>después</strong>, y los
+    agentes nunca leen esa verdad.</p>
+  </div>
+</section>
+
+<section id="agentes">
+  <h2>4. Los tres agentes especializados</h2>
+  <table>
+    <tr><th>Agente</th><th>Entrada</th><th>Salida</th><th>Reutiliza</th></tr>
+    <tr><td><strong>Triage</strong></td><td>Alertas iniciales</td><td>Prioridad, tipo, decisión investigar/descartar</td><td>Lab 1</td></tr>
+    <tr><td><strong>Hunting</strong></td><td>Caso + host pivote</td><td>Host comprometido, C2, transferencia, técnicas</td><td>Lab 3</td></tr>
+    <tr><td><strong>Respuesta</strong></td><td>Hallazgos confirmados</td><td>Orden de aislamiento (pendiente de aprobación)</td><td>Lab 2</td></tr>
+  </table>
+  <div class="card ok">
+    <h4>El LLM no puede cambiar lo importante</h4>
+    <p>Hay una prueba que lo demuestra: aunque el modelo intente devolver otra IP u otra
+    técnica, el sistema <strong>solo acepta campos de texto</strong> (resumen, hipótesis,
+    motivo). El host, el C2, las técnicas y el objetivo de respuesta vienen de los
+    analizadores deterministas, nunca del LLM.</p>
+  </div>
+</section>
+
+<section id="supervisor">
+  <h2>5. El supervisor y la compuerta</h2>
+  <pre><code>inicio → triage
+  → ¿incidente? → hunting
+  → ¿evidencia suficiente? → respuesta
+  → proponer contención
+  → COMPUERTA DE APROBACIÓN  (se detiene aquí)
+     ├─ rechazada → cierre sin ejecutar
+     └─ aprobada  → ejecutar → verificar → informe</code></pre>
+  <div class="card key">
+    <h4>La compuerta es inquebrantable</h4>
+    <p>El flujo <strong>siempre</strong> se detiene antes de contener. Un fallo del LLM no
+    puede saltarse la aprobación ni ejecutar una acción con parámetros no validados.
+    Hay una prueba que rechaza cualquier orden que no declare aprobación obligatoria.</p>
+  </div>
+  <h3>Fallback seguro</h3>
+  <p>Si el LLM devuelve JSON inválido, cada agente usa un <strong>fallback determinista</strong>
+  y el flujo continúa de forma segura. En las 4 corridas finales con <code>llama3.2:3b</code>
+  no hubo ningún fallback.</p>
+</section>
+
+<section id="control">
+  <h2>6. Contención segura y reversible</h2>
+  <p>La contención la ejecuta un componente separado (el <em>enforcer</em>), no el agente
+  ni el LLM.</p>
+  <table>
+    <tr><th>Control</th><th>Garantía</th></tr>
+    <tr><td>Lista permitida</td><td>Solo puede aislar hosts internos autorizados.</td></tr>
+    <tr><td>Aprobación vinculada</td><td>La aprobación debe coincidir con orden y objetivo.</td></tr>
+    <tr><td>Sin shell</td><td>No usa iptables ni comandos del LLM; es estado simulado auditable.</td></tr>
+    <tr><td>Idempotencia</td><td>Aplicar o revertir dos veces no rompe el estado.</td></tr>
+    <tr><td>Rollback verificado</td><td>Restaura y comprueba la conectividad simulada.</td></tr>
+  </table>
+  <div class="card">
+    <h4>¿Por qué simulada y no iptables como el Lab 2?</h4>
+    <p>El Lab 2 ya demostró <code>iptables</code> en red aislada. El Lab 4 evalúa
+    <strong>orquestación y controles</strong>, así que usa un estado simulado para
+    reducir riesgo y hacer visible la política: lista permitida, aprobación, verificación
+    y reversibilidad.</p>
+  </div>
+</section>
+
+<section id="metricas">
+  <h2>7. Métricas reales (lote <code>evaluacion-final-v1</code>, 4 corridas)</h2>
+  <div class="metric-grid">
+    <div class="metric"><div class="n">100%</div><div class="l">Correlación host/C2/dominio</div></div>
+    <div class="metric"><div class="n">100%</div><div class="l">Recall de etapas</div></div>
+    <div class="metric"><div class="n">100%</div><div class="l">Cobertura ATT&amp;CK</div></div>
+    <div class="metric"><div class="n">0</div><div class="l">Falsos positivos</div></div>
+    <div class="metric"><div class="n">100%</div><div class="l">Paso por aprobación</div></div>
+    <div class="metric"><div class="n">100%</div><div class="l">Rollback verificado</div></div>
+    <div class="metric"><div class="n">126 s</div><div class="l">Tiempo promedio</div></div>
+    <div class="metric"><div class="n">0</div><div class="l">Fallbacks del LLM</div></div>
+  </div>
+  <table>
+    <tr><th>Corrida</th><th>Tiempo (s)</th><th>Host</th><th>C2</th><th>Estado final</th></tr>
+    <tr><td>1 (fría)</td><td>167,6</td><td>10.10.10.20</td><td>192.0.2.66</td><td>rollback completo</td></tr>
+    <tr><td>2</td><td>137,3</td><td>10.10.10.20</td><td>192.0.2.66</td><td>rollback completo</td></tr>
+    <tr><td>3</td><td>98,9</td><td>10.10.10.20</td><td>192.0.2.66</td><td>rollback completo</td></tr>
+    <tr><td>4</td><td>101,5</td><td>10.10.10.20</td><td>192.0.2.66</td><td>rollback completo</td></tr>
+  </table>
+  <div class="card warn">
+    <h4>Matiz importante sobre la automatización</h4>
+    <p>El lote usó <code>--auto-aprobar</code>, registrado como <code>auto_evaluador</code>,
+    para que las corridas sean comparables sin operador. Eso <strong>no equivale a
+    aprobación humana</strong>. En la demo real debes mostrar la aprobación manual desde
+    el dashboard.</p>
+  </div>
+</section>
+
+<section id="defensa">
+  <h2>8. Preparación para la defensa</h2>
+  <details>
+    <summary>¿Por qué multiagente y no un solo agente con todas las herramientas?</summary>
+    <p>La separación permite medir qué rol produjo cada hallazgo, limitar permisos y
+    probar cada etapa de forma aislada. El supervisor evita una conversación libre e
+    impredecible.</p>
+  </details>
+  <details>
+    <summary>¿El LLM descubrió el beacon?</summary>
+    <p>No. El cálculo de periodicidad es determinista. El agente de hunting coordina,
+    interpreta y resume; no hace la aritmética.</p>
+  </details>
+  <details>
+    <summary>¿Cómo sabes que los agentes no "vieron la respuesta"?</summary>
+    <p>Reciben solo <code>output/eventos/*.jsonl</code>. El ground truth está en un archivo
+    separado que únicamente lee el script de métricas.</p>
+  </details>
+  <details>
+    <summary>¿Qué pasa si Ollama devuelve JSON inválido?</summary>
+    <p>Cada agente tiene un fallback determinista. La salida del LLM solo reemplaza campos
+    de texto; las entidades y la orden vienen de herramientas y políticas.</p>
+  </details>
+  <details>
+    <summary>¿Está listo para producción?</summary>
+    <p>No. Faltan integración con SIEM/SOAR, identidad fuerte del aprobador, persistencia
+    transaccional y pruebas sobre telemetría real. Es un laboratorio controlado y
+    reproducible.</p>
+  </details>
+  <div class="card ok">
+    <h4>Autoevaluación</h4>
+    <p class="q">1. Nombra las 4 etapas de la cadena y su técnica ATT&amp;CK.</p>
+    <p class="q">2. ¿Qué hace cada uno de los tres agentes?</p>
+    <p class="q">3. ¿Dónde se detiene siempre el flujo y por qué?</p>
+    <p class="q">4. Da tres garantías del enforcer de contención.</p>
+    <p class="q">5. ¿Por qué 100% de automatización no significa "sin humano"?</p>
+  </div>
+</section>
+
+<section id="glosario">
+  <h2>9. Glosario</h2>
+  <table>
+    <tr><th>Término</th><th>Definición</th></tr>
+    <tr><td>Supervisor</td><td>Grafo que coordina los agentes con transiciones explícitas.</td></tr>
+    <tr><td>Estado compartido</td><td>El caso común que todos los agentes leen y escriben.</td></tr>
+    <tr><td>Compuerta de aprobación</td><td>Punto donde el flujo se detiene antes de una acción de impacto.</td></tr>
+    <tr><td>Enforcer</td><td>Componente que aplica la contención de forma segura y reversible.</td></tr>
+    <tr><td>Fallback</td><td>Respuesta determinista cuando el LLM falla.</td></tr>
+    <tr><td>Idempotencia</td><td>Repetir una operación no cambia el resultado final.</td></tr>
+    <tr><td>Lista permitida</td><td>Conjunto cerrado de objetivos válidos para contener.</td></tr>
+    <tr><td>Kill-chain</td><td>Secuencia de etapas de un ataque, de reconocimiento a exfiltración.</td></tr>
+  </table>
+</section>
+
+</main>
+<footer>
+  Guía de estudio del Lab 4 · Material didáctico de apoyo · Las cifras provienen de
+  <code>labs/lab4_multiagente/resultados.md</code>
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+# Laboratorio 4 — Orquestación multiagente defensiva
+services:
+  ollama:
+    image: ollama/ollama:0.5.4
+    container_name: lab4-ollama
+    networks:
+      - agentes
+      - externa
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+  coordinador:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lab4-coordinador
+    depends_on:
+      ollama:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /lab:/lab/agente:/lab/control:/lab/datos
+    networks:
+      - agentes
+      - externa
+    volumes:
+      - ./output:/lab/output
+    ports:
+      - "8502:8501"
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import langgraph, streamlit, ollama"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+networks:
+  agentes:
+    driver: bridge
+    internal: true
+  externa:
+    driver: bridge
+
+volumes:
+  ollama_models:

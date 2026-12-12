@@ -9,4 +9,10 @@ Su **primera implementación ejecutable** vive en el Laboratorio 1:
 - Guía y ejecución: [`labs/lab1_deteccion/README.md`](../../labs/lab1_deteccion/README.md)
 
 Allí el agente detecta **reconocimiento automatizado** (patrón ReAct sobre un
-LLM local con Ollama). En labs posteriores se extiende a respuesta y hunting.
+LLM local con Ollama).
+
+Su segunda implementación participa en el flujo coordinado del Laboratorio 4:
+
+- Código: [`labs/lab4_multiagente/agente/triage.py`](../../labs/lab4_multiagente/agente/triage.py)
+- Orquestador: [`labs/lab4_multiagente/agente/supervisor.py`](../../labs/lab4_multiagente/agente/supervisor.py)
+- Guía: [`labs/lab4_multiagente/README.md`](../../labs/lab4_multiagente/README.md)

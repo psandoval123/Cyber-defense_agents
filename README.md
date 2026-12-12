@@ -6,9 +6,9 @@ Uso de Agentes Inteligentes en Ciberdefensa: Investigación, Diseño de Laborato
 | Carpeta | Contenido |
 |---------|-----------|
 | `agents/` | Agentes inteligentes: `triage_agent`, `hunting_agent`, `response_agent`. |
-| `labs/` | Laboratorios reproducibles: `lab1_deteccion`, `lab2_respuesta`, `lab3_hunting`. |
+| `labs/` | Laboratorios reproducibles: `lab1_deteccion`, `lab2_respuesta`, `lab3_hunting`, `lab4_multiagente`. |
 | `infra/` | Infraestructura Docker (Wazuh, Suricata, Zeek, TheHive) y `docker-compose.base.yml`. |
-| `docs/` | Contexto, estado del arte, arquitectura, metodología, cronograma, evaluación y ADRs. |
+| `docs/` | Contexto, estado del arte, arquitectura, metodología, cronograma, evaluación, ADRs y guías de estudio (`docs/guias/`). |
 | `scripts/` | Utilidades, p. ej. `generate_synthetic_events.py` para generar eventos sintéticos. |
 | `data/` | Datos sintéticos de prueba (sin datos sensibles). |
 | `notebooks/` | Notebooks de análisis y evidencias. |

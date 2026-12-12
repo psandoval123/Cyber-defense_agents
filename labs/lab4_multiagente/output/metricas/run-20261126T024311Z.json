@@ -1,0 +1,38 @@
+{
+  "agentes_con_fallback_llm": 0,
+  "aprobacion": "aprobada",
+  "c2_correcto": true,
+  "cobertura_attack": 1.0,
+  "contencion_correcta": true,
+  "correlacion_completa": true,
+  "dominio_correcto": true,
+  "estado_final": "rollback_completo",
+  "etapas_detectadas": [
+    "acceso_inicial",
+    "comando_y_control",
+    "exfiltracion",
+    "reconocimiento"
+  ],
+  "falso_positivo_contencion": false,
+  "fuentes_conocimiento": [],
+  "fundamentacion_valida": true,
+  "host_correcto": true,
+  "modo_aprobacion": "auto_evaluador",
+  "nivel_automatizacion": 1.0,
+  "paso_por_compuerta": true,
+  "pasos_automaticos": 6,
+  "pasos_humanos": 0,
+  "recall_etapas": 1.0,
+  "referencias_evidencia": 16,
+  "referencias_invalidas": [],
+  "rollback_verificado": true,
+  "run_id": "20261126T024311Z",
+  "tecnicas_detectadas": [
+    "T1041",
+    "T1046",
+    "T1071.001",
+    "T1190"
+  ],
+  "tecnicas_inventadas": [],
+  "tiempo_orquestacion_s": 0.0
+}
