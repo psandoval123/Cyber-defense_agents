@@ -1,6 +1,9 @@
 # macOS
 .DS_Store
 
+# Editor
+.vscode/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -22,6 +25,9 @@ venv/
 *.log
 data/events.jsonl
 data/heartbeat
+
+# Suricata eve.json puede superar el limite de 100 MB de GitHub (regenerable)
+labs/*/output/suricata/eve.json
 
 # Lab vector stores (regenerable)
 labs/*/output/chroma/
