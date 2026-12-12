@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de estudio — Lab 3: Threat Hunting con agente</title>
+<style>
+  :root{
+    --azul:#123c69; --azul2:#1d5a8a; --acento:#e8871e; --verde:#2e7d4f;
+    --rojo:#b3261e; --gris:#f4f6f9; --borde:#d7dde5; --texto:#1f2a37;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--texto);line-height:1.6;background:#fff}
+  header{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;
+         padding:40px 24px}
+  header .wrap{max-width:900px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:1.9rem}
+  header p{margin:0;opacity:.9}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+         padding:3px 10px;border-radius:999px;font-size:.8rem;margin-top:12px}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--borde);z-index:10}
+  nav .wrap{max-width:900px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:14px}
+  nav a{color:var(--azul2);text-decoration:none;font-size:.9rem;font-weight:600}
+  nav a:hover{text-decoration:underline}
+  main{max-width:900px;margin:0 auto;padding:24px}
+  section{margin:34px 0;scroll-margin-top:60px}
+  h2{color:var(--azul);border-bottom:3px solid var(--acento);padding-bottom:6px;font-size:1.4rem}
+  h3{color:var(--azul2);margin-top:26px}
+  code{background:var(--gris);padding:2px 6px;border-radius:4px;font-size:.9em;
+       font-family:"SF Mono",Menlo,Consolas,monospace}
+  pre{background:#0f1b2d;color:#e6edf3;padding:16px;border-radius:8px;overflow:auto;
+      font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.85rem}
+  pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem}
+  th,td{border:1px solid var(--borde);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--azul);color:#fff}
+  tr:nth-child(even) td{background:var(--gris)}
+  .card{background:var(--gris);border:1px solid var(--borde);border-left:5px solid var(--azul2);
+        border-radius:8px;padding:16px 18px;margin:16px 0}
+  .card.ok{border-left-color:var(--verde)}
+  .card.warn{border-left-color:var(--acento)}
+  .card.key{border-left-color:var(--rojo)}
+  .card h4{margin:0 0 8px;color:var(--azul)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;font-size:.9rem}
+  .flow .step{background:#fff;border:2px solid var(--azul2);color:var(--azul);
+              padding:8px 12px;border-radius:8px;font-weight:600}
+  .flow .arrow{color:var(--acento);font-weight:700;font-size:1.2rem}
+  details{background:var(--gris);border:1px solid var(--borde);border-radius:8px;
+          padding:10px 16px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--azul2)}
+  details[open] summary{margin-bottom:10px}
+  .q{font-weight:600;color:var(--azul)}
+  .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+  .metric{background:#fff;border:1px solid var(--borde);border-top:4px solid var(--acento);
+          border-radius:8px;padding:14px;text-align:center}
+  .metric .n{font-size:1.6rem;font-weight:800;color:var(--azul)}
+  .metric .l{font-size:.8rem;color:#55606e}
+  footer{border-top:1px solid var(--borde);padding:24px;text-align:center;color:#6b7280;font-size:.85rem}
+  @media print{nav{display:none}header{padding:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Laboratorio 3 — Threat Hunting proactivo con agente</h1>
+    <p>Guía de estudio didáctica · Proyecto: Uso de Agentes Inteligentes en Ciberdefensa</p>
+    <span class="badge">Lado azul · Proactivo · LangGraph + RAG + LLM local</span>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#idea">1. Idea</a>
+  <a href="#concepto">2. Beaconing</a>
+  <a href="#arquitectura">3. Arquitectura</a>
+  <a href="#grafo">4. El grafo</a>
+  <a href="#rag">5. RAG</a>
+  <a href="#metricas">6. Métricas</a>
+  <a href="#defensa">7. Defensa</a>
+  <a href="#glosario">8. Glosario</a>
+</div></nav>
+
+<main>
+
+<section id="idea">
+  <h2>1. La idea en una frase</h2>
+  <p>Los laboratorios 1 y 2 son <strong>reactivos</strong>: esperan a que salte una
+  alerta. El Lab 3 es <strong>proactivo</strong>: <strong>no hay alerta</strong>.
+  Un agente de IA <em>busca</em> una amenaza que evade las firmas del IDS.</p>
+  <div class="card key">
+    <h4>El reto central</h4>
+    <p>Un canal de mando y control (<strong>C2 beaconing</strong>) se esconde en el
+    tráfico normal. Cada conexión parece legítima, así que ningún IDS la detecta.
+    Solo el <strong>patrón temporal</strong> la delata. Además, hay tráfico legítimo
+    (NTP) <em>aún más regular</em> que el beacon: el agente debe <strong>razonar</strong>,
+    no solo medir.</p>
+  </div>
+</section>
+
+<section id="concepto">
+  <h2>2. ¿Qué es un C2 beaconing?</h2>
+  <p>Cuando una máquina es comprometida, suele "llamar a casa" a su servidor de
+  mando y control a intervalos regulares para recibir órdenes. Ese latido repetido
+  es el <strong>beacon</strong>.</p>
+  <div class="card">
+    <h4>¿Por qué el IDS no lo ve?</h4>
+    <p>Un IDS basado en firmas busca patrones conocidos de ataque dentro de cada
+    conexión. Pero el beacon usa HTTPS normal hacia un destino que parece legítimo.
+    Ninguna conexión individual es sospechosa. Lo sospechoso es <strong>la
+    regularidad del conjunto</strong>: 60 conexiones cada 60 segundos con muy poca
+    variación.</p>
+  </div>
+  <h3>La métrica clave: coeficiente de variación (CV)</h3>
+  <p>El CV mide qué tan regulares son los intervalos entre conexiones:</p>
+  <pre><code>CV = desviación estándar de los intervalos / media de los intervalos</code></pre>
+  <ul>
+    <li><strong>CV bajo</strong> (cercano a 0) → intervalos muy regulares → posible beacon.</li>
+    <li><strong>CV alto</strong> → intervalos irregulares → tráfico humano normal.</li>
+  </ul>
+  <div class="card warn">
+    <h4>La trampa pedagógica</h4>
+    <p>El NTP (sincronización de hora) tiene un CV de 0,003, <em>más regular</em> que
+    el beacon (CV 0,03). Si el agente solo usara "el más regular es malo", marcaría
+    el NTP como amenaza. Por eso debe <strong>razonar con contexto</strong>:
+    puerto, servicio y dominio.</p>
+  </div>
+</section>
+
+<section id="arquitectura">
+  <h2>3. Arquitectura</h2>
+  <div class="flow">
+    <span class="step">Generador sintético</span><span class="arrow">→</span>
+    <span class="step">conn.log + dns.log</span><span class="arrow">→</span>
+    <span class="step">Agente LangGraph</span><span class="arrow">→</span>
+    <span class="step">Veredicto</span><span class="arrow">→</span>
+    <span class="step">Dashboard Streamlit</span>
+  </div>
+  <div class="card">
+    <h4>La separación que evita alucinaciones</h4>
+    <p>El <strong>análisis numérico</strong> (periodicidad, CV) es Python
+    <strong>determinista</strong>: no lo "adivina" el modelo. El <strong>LLM</strong>
+    solo orquesta, interpreta y redacta, apoyado en el conocimiento recuperado.
+    Esto es anti-alucinación: lo numérico no se inventa.</p>
+  </div>
+  <table>
+    <tr><th>Componente</th><th>Rol</th><th>Determinista o IA</th></tr>
+    <tr><td><code>generar_trafico.py</code></td><td>Crea conn.log, dns.log y ground truth</td><td>Determinista (semilla fija)</td></tr>
+    <tr><td><code>analisis.py</code></td><td>Mide periodicidad y rankea candidatos</td><td>Determinista</td></tr>
+    <tr><td><code>rag.py</code></td><td>Recupera playbooks desde Chroma</td><td>Embeddings locales</td></tr>
+    <tr><td><code>grafo.py</code></td><td>Orquesta el razonamiento multi-paso</td><td>LangGraph + LLM</td></tr>
+    <tr><td><code>ui/app.py</code></td><td>Dashboard de la demo</td><td>Streamlit</td></tr>
+  </table>
+</section>
+
+<section id="grafo">
+  <h2>4. El grafo de razonamiento (LangGraph)</h2>
+  <p>El agente no es un solo prompt. Es un grafo de estados con un
+  <strong>ciclo de refinamiento</strong>:</p>
+  <div class="flow">
+    <span class="step">plan</span><span class="arrow">→</span>
+    <span class="step">RAG</span><span class="arrow">→</span>
+    <span class="step">analizar</span><span class="arrow">→</span>
+    <span class="step">evaluar</span><span class="arrow">↺</span>
+    <span class="step">veredicto</span>
+  </div>
+  <table>
+    <tr><th>Nodo</th><th>Qué hace</th></tr>
+    <tr><td><code>plan</code></td><td>El LLM formula una hipótesis de caza.</td></tr>
+    <tr><td><code>rag</code></td><td>Recupera el playbook relevante (p. ej. beaconing).</td></tr>
+    <tr><td><code>analizar</code></td><td>Mide periodicidad de forma determinista.</td></tr>
+    <tr><td><code>evaluar</code></td><td>¿Basta la evidencia? Si no, <strong>refina trayendo el DNS</strong>.</td></tr>
+    <tr><td><code>veredicto</code></td><td>Clasifica, mapea a ATT&amp;CK y fundamenta.</td></tr>
+  </table>
+  <div class="card ok">
+    <h4>El momento clave de la demo</h4>
+    <p>En el nodo <code>evaluar</code>, con solo las conexiones no le basta, así que
+    el agente <strong>trae una segunda fuente (el DNS)</strong> y recién ahí
+    concluye. Eso es <strong>razonamiento multi-paso con estado</strong>, no una
+    sola pasada. Es lo que diferencia a LangGraph de un bucle simple.</p>
+  </div>
+</section>
+
+<section id="rag">
+  <h2>5. RAG: fundamentar para no alucinar</h2>
+  <p>RAG (Retrieval-Augmented Generation) significa que el agente, antes de decidir,
+  <strong>recupera conocimiento experto</strong> de una base de documentos y lo usa
+  como apoyo.</p>
+  <h3>¿Cómo funciona aquí?</h3>
+  <ol>
+    <li>Los playbooks en <code>conocimiento/</code> (beaconing, DNS tunneling, ATT&amp;CK)
+    se convierten en vectores con embeddings locales (<code>nomic-embed-text</code>).</li>
+    <li>Se guardan en <strong>Chroma</strong> (base vectorial embebida).</li>
+    <li>Ante una hipótesis, el agente recupera los documentos más parecidos.</li>
+    <li>El LLM responde <strong>anclado</strong> en ese conocimiento, no de memoria.</li>
+  </ol>
+  <div class="card">
+    <h4>Por qué importa</h4>
+    <p>Sin RAG, un modelo pequeño podría inventar que el NTP es malicioso. Con RAG,
+    recupera el playbook que dice "NTP:123 es benigno" y decide correctamente. El
+    conocimiento recuperado se guarda en la traza (verificable).</p>
+  </div>
+</section>
+
+<section id="metricas">
+  <h2>6. Métricas reales (3 corridas)</h2>
+  <div class="metric-grid">
+    <div class="metric"><div class="n">100%</div><div class="l">Recall de caza</div></div>
+    <div class="metric"><div class="n">0</div><div class="l">Falsos positivos</div></div>
+    <div class="metric"><div class="n">0,50</div><div class="l">Cobertura ATT&amp;CK</div></div>
+    <div class="metric"><div class="n">58,3 s</div><div class="l">Tiempo promedio</div></div>
+    <div class="metric"><div class="n">100%</div><div class="l">Reproducibilidad</div></div>
+  </div>
+  <table>
+    <tr><th>Métrica</th><th>Valor</th><th>Qué significa</th></tr>
+    <tr><td>Recall de caza</td><td>100% (3/3)</td><td>Encontró host, C2 y dominio correctos.</td></tr>
+    <tr><td>Falsos positivos</td><td>0</td><td>Nunca marcó el NTP como amenaza.</td></tr>
+    <tr><td>Cobertura ATT&amp;CK</td><td>0,50</td><td>Acertó T1071.001; omitió T1571.</td></tr>
+    <tr><td>Iteraciones del grafo</td><td>1,0</td><td>Siempre refinó una vez con el DNS.</td></tr>
+    <tr><td>Reproducibilidad</td><td>100%</td><td>Veredicto estable en las 3 corridas.</td></tr>
+  </table>
+  <div class="card warn">
+    <h4>Límites honestos (dilos tú primero)</h4>
+    <ul>
+      <li><strong>Cobertura 0,50:</strong> omitió T1571; un modelo mayor lo mejoraría.</li>
+      <li><strong>Cita del playbook 0%:</strong> el RAG recuperó bien, pero el modelo
+      de 3B no siempre rellena el campo de cita explícita.</li>
+      <li><strong>Tiempo en CPU:</strong> dominado por la inferencia del LLM.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="defensa">
+  <h2>7. Preparación para la defensa</h2>
+  <details>
+    <summary>¿Qué aporta el agente sobre el IDS?</summary>
+    <p>El IDS no ve el beacon porque ninguna firma salta. El agente lo encuentra por
+    el patrón temporal más el conocimiento del RAG. Es proactivo, no reactivo.</p>
+  </details>
+  <details>
+    <summary>¿Por qué LangGraph y no un bucle simple?</summary>
+    <p>Por el ciclo de refinamiento: el agente decide si le falta evidencia y busca
+    más (el DNS). Es razonamiento multi-paso con estado.</p>
+  </details>
+  <details>
+    <summary>¿Y si el modelo se equivoca?</summary>
+    <p>El análisis numérico es determinista. El LLM solo clasifica y redacta. Las
+    métricas (falsos positivos, recall) controlan los errores.</p>
+  </details>
+  <details>
+    <summary>¿Para qué sirve el RAG?</summary>
+    <p>Para fundamentar las decisiones en conocimiento experto y no alucinar; por
+    ejemplo, saber que NTP:123 es benigno.</p>
+  </details>
+  <div class="card ok">
+    <h4>Autoevaluación</h4>
+    <p class="q">1. ¿Qué mide el CV y qué valor indica un beacon?</p>
+    <p class="q">2. ¿Por qué el NTP es la trampa del escenario?</p>
+    <p class="q">3. ¿En qué nodo ocurre el refinamiento y qué fuente trae?</p>
+    <p class="q">4. ¿Qué parte del sistema es determinista y cuál usa IA?</p>
+    <p class="q">5. ¿Por qué la cobertura ATT&amp;CK fue 0,50 y no 1,0?</p>
+  </div>
+</section>
+
+<section id="glosario">
+  <h2>8. Glosario</h2>
+  <table>
+    <tr><th>Término</th><th>Definición</th></tr>
+    <tr><td>Beaconing</td><td>Conexiones periódicas de un host comprometido a su C2.</td></tr>
+    <tr><td>C2</td><td>Command and Control: servidor que controla la máquina comprometida.</td></tr>
+    <tr><td>CV</td><td>Coeficiente de variación: mide la regularidad de los intervalos.</td></tr>
+    <tr><td>RAG</td><td>Generación aumentada por recuperación de conocimiento.</td></tr>
+    <tr><td>Chroma</td><td>Base de datos vectorial para búsqueda semántica.</td></tr>
+    <tr><td>LangGraph</td><td>Framework para orquestar agentes como grafos de estados.</td></tr>
+    <tr><td>Ground truth</td><td>La verdad conocida del escenario, para medir sin trampas.</td></tr>
+    <tr><td>T1071.001</td><td>Técnica ATT&amp;CK: C2 por protocolos web.</td></tr>
+    <tr><td>T1571</td><td>Técnica ATT&amp;CK: uso de puerto no estándar.</td></tr>
+  </table>
+</section>
+
+</main>
+<footer>
+  Guía de estudio del Lab 3 · Material didáctico de apoyo · Las cifras provienen de
+  <code>labs/lab3_hunting/resultados.md</code>
+</footer>
+</body>
+</html>
