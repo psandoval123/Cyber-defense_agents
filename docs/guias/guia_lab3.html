@@ -41,6 +41,8 @@
   .card.ok{border-left-color:var(--verde)}
   .card.warn{border-left-color:var(--acento)}
   .card.key{border-left-color:var(--rojo)}
+  .card.analogy{border-left-color:#5b3a86;background:#f3eefa}
+  .card.analogy h4::before{content:"💡 "}
   .card h4{margin:0 0 8px;color:var(--azul)}
   .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;font-size:.9rem}
   .flow .step{background:#fff;border:2px solid var(--azul2);color:var(--azul);
@@ -87,6 +89,17 @@
   <p>Los laboratorios 1 y 2 son <strong>reactivos</strong>: esperan a que salte una
   alerta. El Lab 3 es <strong>proactivo</strong>: <strong>no hay alerta</strong>.
   Un agente de IA <em>busca</em> una amenaza que evade las firmas del IDS.</p>
+
+  <div class="card analogy">
+    <h4>Explicado para cualquier persona</h4>
+    <p>Imagina un edificio con alarmas. Lo normal es esperar a que una alarma suene y
+    entonces reaccionar. Pero un ladrón listo sabe moverse <strong>sin activar ninguna
+    alarma</strong>. Este laboratorio enseña a un guardia con IA a <strong>salir a
+    buscar</strong> a ese ladrón silencioso, siguiendo pistas sutiles en vez de esperar
+    la alarma. A eso, en seguridad, se le llama <em>threat hunting</em> (caza de
+    amenazas).</p>
+  </div>
+
   <div class="card key">
     <h4>El reto central</h4>
     <p>Un canal de mando y control (<strong>C2 beaconing</strong>) se esconde en el
@@ -102,6 +115,13 @@
   <p>Cuando una máquina es comprometida, suele "llamar a casa" a su servidor de
   mando y control a intervalos regulares para recibir órdenes. Ese latido repetido
   es el <strong>beacon</strong>.</p>
+  <div class="card analogy">
+    <h4>La analogía del espía</h4>
+    <p>Un espía infiltrado sale cada hora exacta a hacer una llamada corta a su jefe.
+    Una sola llamada no levanta sospechas. Pero el <strong>ritmo de reloj</strong> —
+    siempre a la misma hora, con la misma duración — es lo que lo delata. El agente no
+    busca "una llamada sospechosa": busca <strong>el patrón repetido</strong>.</p>
+  </div>
   <div class="card">
     <h4>¿Por qué el IDS no lo ve?</h4>
     <p>Un IDS basado en firmas busca patrones conocidos de ataque dentro de cada

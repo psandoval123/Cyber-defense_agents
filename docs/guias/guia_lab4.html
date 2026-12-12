@@ -40,6 +40,8 @@
   .card.ok{border-left-color:var(--verde)}
   .card.warn{border-left-color:var(--acento)}
   .card.key{border-left-color:var(--rojo)}
+  .card.analogy{border-left-color:var(--morado);background:#f3eefa}
+  .card.analogy h4::before{content:"💡 "}
   .card h4{margin:0 0 8px;color:var(--azul)}
   .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;font-size:.88rem}
   .flow .step{background:#fff;border:2px solid var(--azul2);color:var(--azul);
@@ -91,6 +93,17 @@
   <p>Los labs 1, 2 y 3 resolvían tareas <strong>separadas</strong>: detectar, contener,
   cazar. El Lab 4 las hace <strong>colaborar</strong>. Un <strong>supervisor LangGraph</strong>
   coordina tres agentes especializados sobre un mismo caso, de principio a fin.</p>
+
+  <div class="card analogy">
+    <h4>Explicado para cualquier persona</h4>
+    <p>Piensa en una sala de urgencias. Llega un paciente y no lo atiende una sola persona:
+    hay quien hace el <strong>triaje</strong> (decide la gravedad), quien
+    <strong>investiga</strong> (pide análisis) y quien <strong>trata</strong> (aplica el
+    tratamiento). Un <strong>médico jefe</strong> coordina a todos y es quien autoriza las
+    decisiones delicadas. El Lab 4 arma ese mismo equipo, pero para un ataque informático:
+    tres agentes con roles distintos y un coordinador que exige el visto bueno humano antes
+    de actuar.</p>
+  </div>
   <div class="card key">
     <h4>La pregunta de investigación</h4>
     <p>¿Puede un sistema multiagente defensivo correlacionar una alerta inicial con

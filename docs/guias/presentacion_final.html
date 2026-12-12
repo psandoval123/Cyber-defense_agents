@@ -7,319 +7,464 @@
 <style>
   :root{
     --azul:#0f2a43; --azul2:#1d5a8a; --acento:#e8871e; --verde:#2e7d4f;
-    --morado:#5b3a86; --claro:#eef3f8; --borde:#2a4a66;
+    --morado:#5b3a86; --rojo:#b3261e; --claro:#eef3f8; --gris:#f4f6f9;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0a1626;color:#1f2a37}
   .deck{height:100vh;overflow:hidden;position:relative}
   .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
-         padding:6vh 8vw;background:#fff;animation:fade .35s ease}
+         padding:5vh 7vw;background:#fff;animation:fade .35s ease;overflow-y:auto}
   .slide.active{display:flex}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* portadas */
   .slide.title{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;justify-content:center}
-  .slide.title h1{font-size:2.6rem;line-height:1.15;margin-bottom:14px}
-  .slide.title p{font-size:1.15rem;opacity:.9}
-  .slide.title .meta{margin-top:30px;font-size:.95rem;opacity:.8}
+  .slide.title h1{font-size:2.7rem;line-height:1.15;margin-bottom:16px}
+  .slide.title p{font-size:1.2rem;opacity:.92;line-height:1.5}
+  .slide.title .meta{margin-top:28px;font-size:.95rem;opacity:.8;line-height:1.7}
   .slide.section{background:linear-gradient(135deg,var(--morado),var(--azul2));color:#fff;justify-content:center}
-  .slide.section .k{font-size:.9rem;letter-spacing:3px;opacity:.75;text-transform:uppercase}
-  .slide.section h2{font-size:2.3rem;margin-top:10px}
-  h2.t{color:var(--azul);font-size:1.9rem;border-bottom:4px solid var(--acento);
-       padding-bottom:10px;margin-bottom:24px}
+  .slide.section .k{font-size:.9rem;letter-spacing:4px;opacity:.75;text-transform:uppercase}
+  .slide.section h2{font-size:2.4rem;margin:12px 0}
+  .slide.section p{font-size:1.15rem;opacity:.9;max-width:720px}
+
+  h2.t{color:var(--azul);font-size:1.75rem;border-bottom:4px solid var(--acento);
+       padding-bottom:10px;margin-bottom:20px}
+  .sub{color:var(--azul2);font-weight:700;font-size:1.05rem;margin:4px 0 14px}
   ul{margin-left:22px}
-  li{font-size:1.15rem;margin:10px 0;line-height:1.5}
+  li{font-size:1.1rem;margin:9px 0;line-height:1.5}
   li b{color:var(--azul2)}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  p.lead{font-size:1.15rem;line-height:1.6;margin:10px 0}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .box{background:var(--claro);border:1px solid #d7dde5;border-left:5px solid var(--azul2);
-       border-radius:10px;padding:18px 20px}
+       border-radius:10px;padding:16px 18px}
   .box.ok{border-left-color:var(--verde)} .box.warn{border-left-color:var(--acento)}
-  .box.key{border-left-color:#b3261e}
-  .box h3{color:var(--azul);font-size:1.1rem;margin-bottom:8px}
+  .box.key{border-left-color:var(--rojo)} .box.analogy{border-left-color:var(--morado);background:#f3eefa}
+  .box h3{color:var(--azul);font-size:1.05rem;margin-bottom:8px}
   .box p,.box li{font-size:1rem}
-  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
-  .flow .s{background:#fff;border:2px solid var(--azul2);color:var(--azul);padding:10px 14px;
-           border-radius:10px;font-weight:700;font-size:1rem}
-  .flow .s.human{border-color:#b3261e;color:#b3261e}
-  .flow .a{color:var(--acento);font-weight:800;font-size:1.4rem}
-  .labs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
-  .lab{background:#fff;border:1px solid #d7dde5;border-top:5px solid var(--azul2);border-radius:10px;padding:16px}
-  .lab .n{font-size:.8rem;color:#8a97a6;font-weight:700}
-  .lab h3{color:var(--azul);font-size:1.05rem;margin:4px 0 8px}
-  .lab p{font-size:.9rem;color:#43505f}
-  .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-  .m{background:var(--claro);border-radius:10px;padding:18px;text-align:center;border-top:5px solid var(--acento)}
-  .m .big{font-size:2rem;font-weight:800;color:var(--azul)}
-  .m .lab2{font-size:.85rem;color:#55606e;margin-top:4px}
-  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:1rem}
-  th,td{border:1px solid #d7dde5;padding:10px 12px;text-align:left}
+  .box.analogy h3::before{content:"💡 ";}
+
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+  .flow .s{background:#fff;border:2px solid var(--azul2);color:var(--azul);padding:9px 13px;
+           border-radius:10px;font-weight:700;font-size:.98rem}
+  .flow .s.human{border-color:var(--rojo);color:var(--rojo)}
+  .flow .a{color:var(--acento);font-weight:800;font-size:1.3rem}
+
+  .labs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+  .lab{background:#fff;border:1px solid #d7dde5;border-top:5px solid var(--azul2);border-radius:10px;padding:14px}
+  .lab .n{font-size:.75rem;color:#8a97a6;font-weight:700}
+  .lab h3{color:var(--azul);font-size:1rem;margin:4px 0 7px}
+  .lab p{font-size:.86rem;color:#43505f;line-height:1.45}
+
+  .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .m{background:var(--claro);border-radius:10px;padding:16px;text-align:center;border-top:5px solid var(--acento)}
+  .m .big{font-size:1.9rem;font-weight:800;color:var(--azul)}
+  .m .cap{font-size:.82rem;color:#55606e;margin-top:4px;line-height:1.3}
+
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:1rem}
+  th,td{border:1px solid #d7dde5;padding:9px 12px;text-align:left;vertical-align:top}
   th{background:var(--azul);color:#fff}
-  tr:nth-child(even) td{background:var(--claro)}
-  .hud{position:fixed;bottom:16px;right:20px;display:flex;gap:10px;align-items:center;z-index:50}
-  .hud button{background:var(--azul2);color:#fff;border:none;border-radius:8px;padding:8px 14px;
-              font-size:1rem;cursor:pointer}
+  tr:nth-child(even) td{background:var(--gris)}
+  .tag{display:inline-block;background:var(--azul);color:#fff;border-radius:6px;padding:1px 7px;
+       font-size:.8rem;font-family:monospace}
+
+  .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .stage{background:#fff;border:1px solid #d7dde5;border-top:5px solid var(--morado);border-radius:10px;padding:13px}
+  .stage .step{font-size:.72rem;color:#8a97a6;font-weight:700}
+  .stage b{color:var(--morado);display:block;margin:3px 0}
+  .stage p{font-size:.85rem;color:#43505f;line-height:1.4}
+
+  .hud{position:fixed;bottom:14px;right:18px;display:flex;gap:10px;align-items:center;z-index:50}
+  .hud button{background:var(--azul2);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:1rem;cursor:pointer}
   .hud button:hover{background:var(--azul)}
-  .hud .page{color:#cdd8e4;font-size:.9rem;min-width:52px;text-align:center}
-  .tip{position:fixed;bottom:16px;left:20px;color:#8ba0b8;font-size:.8rem;z-index:50}
+  .hud .page{color:#cdd8e4;font-size:.9rem;min-width:58px;text-align:center}
+  .bar{position:fixed;top:0;left:0;height:4px;background:var(--acento);z-index:60;transition:width .3s}
+  .tip{position:fixed;bottom:14px;left:18px;color:#8ba0b8;font-size:.78rem;z-index:50}
   @media print{
     .deck{height:auto;overflow:visible}
-    .slide{display:flex!important;position:relative;inset:auto;height:100vh;page-break-after:always;
-           animation:none;border-bottom:1px solid #ccc}
-    .hud,.tip{display:none}
+    .slide{display:flex!important;position:relative;inset:auto;min-height:100vh;page-break-after:always;
+           animation:none;overflow:visible}
+    .hud,.tip,.bar{display:none}
   }
 </style>
 </head>
 <body>
+<div class="bar" id="bar"></div>
 <div class="deck" id="deck">
 
+  <!-- 1 -->
   <section class="slide title active">
-    <h1>Uso de Agentes Inteligentes<br>en Ciberdefensa</h1>
-    <p>Investigación y diseño de laboratorios reproducibles para<br>detección y respuesta a incidentes de seguridad</p>
-    <div class="meta">Proyecto de pasantía · Detectar → Responder → Cazar → Coordinar<br>
-      Python · Docker · LangGraph · Ollama (LLM local) · MITRE ATT&amp;CK</div>
+    <h1>Agentes Inteligentes<br>en Ciberdefensa</h1>
+    <p>Programas de inteligencia artificial que ayudan a<br><b>detectar, investigar y responder</b> a ataques informáticos</p>
+    <div class="meta">Proyecto de pasantía · 4 laboratorios reproducibles con evidencia real<br>
+      La historia: <b>Detectar → Responder → Cazar → Coordinar</b></div>
   </section>
 
+  <!-- 2 -->
   <section class="slide">
-    <h2 class="t">El problema</h2>
-    <ul>
-      <li>Los SOC reciben <b>más alertas de las que pueden analizar</b> a mano.</li>
-      <li>Los ataques más peligrosos <b>no disparan ninguna firma</b> del IDS.</li>
-      <li>Responder un incidente exige <b>varias habilidades encadenadas</b>:
-          clasificar, investigar, decidir y contener.</li>
-      <li>Una acción de contención mal dada puede <b>cortar tráfico legítimo</b>.</li>
-    </ul>
-    <div class="box key" style="margin-top:18px">
-      <h3>Pregunta del proyecto</h3>
-      <p>¿Pueden agentes inteligentes apoyar la ciberdefensa de forma
-      <b>reproducible, trazable y segura</b>, sin inventar evidencia y sin quitar el
-      control humano sobre las acciones de impacto?</p>
+    <h2 class="t">¿De qué trata este proyecto? (en una frase)</h2>
+    <p class="lead">Construí <b>cuatro laboratorios</b> donde unos "asistentes de inteligencia
+      artificial" ayudan a un equipo de seguridad a defender una red de computadoras.</p>
+    <div class="box analogy">
+      <h3>Piénsalo así</h3>
+      <p>Imagina la seguridad de un edificio. Hay <b>cámaras</b> (los sensores), hay
+      <b>alarmas</b> que suenan, y hay <b>guardias</b> que deciden qué hacer. Este proyecto
+      crea <b>guardias con IA</b>: no se cansan, revisan miles de alarmas por segundo y
+      explican por qué toman cada decisión. Pero las decisiones importantes —como cerrar
+      una puerta— siguen necesitando el <b>visto bueno de un humano</b>.</p>
+    </div>
+    <div class="box key" style="margin-top:14px">
+      <h3>La pregunta que respondemos</h3>
+      <p>¿Puede la IA ayudar a defender una red de forma <b>confiable</b> (sin inventarse
+      cosas), <b>repetible</b> (los resultados se pueden volver a obtener) y <b>segura</b>
+      (sin quitarle el control al humano)?</p>
     </div>
   </section>
 
+  <!-- 3 -->
   <section class="slide">
-    <h2 class="t">Enfoque y principios</h2>
+    <h2 class="t">¿Por qué hace falta? El problema real</h2>
     <div class="cols">
       <div class="box">
-        <h3>Método</h3>
-        <ul>
-          <li>Escenarios controlados con datos sintéticos.</li>
-          <li>Expectativa conocida (ground truth).</li>
-          <li>Evidencia y métricas en cada corrida.</li>
-          <li>Repetición para verificar reproducibilidad.</li>
-        </ul>
+        <h3>Demasiadas alarmas</h3>
+        <p>Un centro de seguridad recibe <b>miles de alertas al día</b>. Ningún humano
+        alcanza a revisarlas todas con calma.</p>
       </div>
-      <div class="box ok">
-        <h3>Reglas no negociables</h3>
-        <ul>
-          <li>Todo reproducible con Docker.</li>
-          <li>Sin ataques reales ni datos sensibles.</li>
-          <li>LLM local (Ollama), sin claves externas.</li>
-          <li>Lo numérico es determinista; el LLM interpreta.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <h2 class="t">Los cuatro laboratorios</h2>
-    <div class="labs">
-      <div class="lab"><div class="n">LAB 1 · REACTIVO</div><h3>Detección</h3>
-        <p>Agente ReAct que clasifica reconocimiento sobre alertas de Suricata.</p></div>
-      <div class="lab"><div class="n">LAB 2 · REACTIVO</div><h3>Respuesta</h3>
-        <p>Contención con iptables, aprobación humana y rollback.</p></div>
-      <div class="lab"><div class="n">LAB 3 · PROACTIVO</div><h3>Hunting</h3>
-        <p>LangGraph + RAG que caza un C2 beaconing que evade firmas.</p></div>
-      <div class="lab"><div class="n">LAB 4 · ORQUESTADO</div><h3>Multiagente</h3>
-        <p>Supervisor que coordina los tres roles en un incidente completo.</p></div>
-    </div>
-    <div class="box" style="margin-top:18px">
-      <p><b>La narrativa:</b> detectar → contener → <b>cazar lo que nadie vio</b> →
-      <b>coordinar la respuesta de principio a fin</b>.</p>
-    </div>
-  </section>
-
-  <section class="slide section">
-    <div class="k">Laboratorio 3</div>
-    <h2>Threat Hunting proactivo con agente</h2>
-  </section>
-
-  <section class="slide">
-    <h2 class="t">Lab 3 · El reto</h2>
-    <div class="cols">
       <div class="box">
-        <h3>El caso</h3>
-        <p>Un <b>C2 beaconing</b>: una máquina comprometida "llama a casa" cada ~60 s.
-        Cada conexión parece normal; <b>solo el patrón temporal la delata</b>.</p>
+        <h3>Ataques invisibles</h3>
+        <p>Los ataques más peligrosos <b>no suenan ninguna alarma</b>: se disfrazan de
+        tráfico normal. Hay que ir a <b>buscarlos</b>.</p>
+      </div>
+      <div class="box">
+        <h3>Respuesta encadenada</h3>
+        <p>Resolver un incidente requiere varios pasos seguidos: clasificar, investigar,
+        decidir y contener. Es <b>trabajo de equipo</b>.</p>
       </div>
       <div class="box warn">
-        <h3>La trampa</h3>
-        <p>Hay tráfico NTP legítimo <b>aún más regular</b> que el beacon. El agente
-        debe <b>razonar</b> con contexto (puerto, servicio, dominio), no solo medir
-        periodicidad.</p>
+        <h3>Riesgo de equivocarse</h3>
+        <p>Si bloqueas lo que no debes, puedes <b>dejar sin servicio</b> a usuarios
+        legítimos. Por eso la IA no debe actuar sola.</p>
       </div>
     </div>
-    <div class="flow" style="margin-top:20px">
-      <span class="s">plan</span><span class="a">→</span>
-      <span class="s">RAG</span><span class="a">→</span>
-      <span class="s">analizar</span><span class="a">→</span>
-      <span class="s">evaluar</span><span class="a">↺ DNS</span>
-      <span class="s">veredicto</span>
-    </div>
   </section>
 
+  <!-- 4 -->
   <section class="slide">
-    <h2 class="t">Lab 3 · Resultados (3 corridas)</h2>
-    <div class="mgrid">
-      <div class="m"><div class="big">100%</div><div class="lab2">Recall de caza</div></div>
-      <div class="m"><div class="big">0</div><div class="lab2">Falsos positivos</div></div>
-      <div class="m"><div class="big">0,50</div><div class="lab2">Cobertura ATT&amp;CK</div></div>
-      <div class="m"><div class="big">100%</div><div class="lab2">Reproducibilidad</div></div>
+    <h2 class="t">¿Qué es un "agente inteligente"? (sin tecnicismos)</h2>
+    <p class="lead">Un agente es un programa que recibe una <b>tarea</b>, usa unas
+      <b>herramientas</b> para investigarla y toma una <b>decisión</b>, dejando por escrito
+      qué hizo y por qué.</p>
+    <div class="box analogy">
+      <h3>Como un detective</h3>
+      <p>Un detective recibe un caso, busca pistas con sus herramientas (lupa, archivos,
+      testigos), razona y escribe un informe. Nuestro agente hace lo mismo con datos de red:
+      recibe una alerta, consulta los registros, razona y escribe un informe <b>citando las
+      pruebas</b> que usó.</p>
     </div>
-    <div class="box ok" style="margin-top:18px">
-      <p>Encontró host, C2 y dominio en las 3 corridas, y <b>descartó el NTP</b> pese a
-      ser más periódico. El resultado clave: el agente <b>razonó</b>, no aplicó un umbral.</p>
-    </div>
-    <div class="box warn">
-      <p><b>Límite honesto:</b> cobertura 0,50 (omitió T1571); la cita del playbook fue
-      inconsistente con el modelo de 3B. El RAG sí recuperó el conocimiento correcto.</p>
+    <div class="cols" style="margin-top:14px">
+      <div class="box ok">
+        <h3>Lo que SÍ hace la IA</h3>
+        <ul><li>Leer y resumir muchos datos.</li><li>Proponer una hipótesis.</li><li>Redactar el informe.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Lo que NO decide la IA</h3>
+        <ul><li>Los cálculos exactos (eso lo hace código fijo).</li><li>Las acciones de impacto (las aprueba un humano).</li></ul>
+      </div>
     </div>
   </section>
 
+  <!-- 5 -->
+  <section class="slide">
+    <h2 class="t">Los cuatro laboratorios: una sola historia</h2>
+    <div class="labs">
+      <div class="lab"><div class="n">LAB 1 · DETECTAR</div><h3>Detección</h3>
+        <p>Reconoce cuando alguien está "tanteando la puerta" (escaneando la red).</p></div>
+      <div class="lab"><div class="n">LAB 2 · RESPONDER</div><h3>Respuesta</h3>
+        <p>Bloquea al atacante, con permiso del humano, y puede deshacer el bloqueo.</p></div>
+      <div class="lab"><div class="n">LAB 3 · CAZAR</div><h3>Hunting</h3>
+        <p>Busca al intruso escondido que no disparó ninguna alarma.</p></div>
+      <div class="lab"><div class="n">LAB 4 · COORDINAR</div><h3>Multiagente</h3>
+        <p>Pone a los tres a trabajar juntos en un mismo incidente, de principio a fin.</p></div>
+    </div>
+    <div class="box" style="margin-top:16px">
+      <p class="lead" style="margin:0"><b>La narrativa completa:</b> primero aprendemos a
+      <b>detectar</b>, luego a <b>responder</b>, después a <b>cazar lo que nadie vio</b> y,
+      finalmente, a <b>coordinarlo todo</b> en equipo. Cada lab sube un escalón de dificultad.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <h2 class="t">Las reglas que me puse (y por qué importan)</h2>
+    <table>
+      <tr><th>Regla</th><th>Qué significa en palabras simples</th></tr>
+      <tr><td><b>Todo con Docker</b></td><td>Cualquiera puede volver a montar los labs en su computadora y obtener lo mismo.</td></tr>
+      <tr><td><b>Solo datos sintéticos</b></td><td>Nada de ataques reales ni información de personas. Todo es inventado y seguro.</td></tr>
+      <tr><td><b>IA local (sin internet)</b></td><td>El modelo corre en la propia máquina. No se envían datos a ningún servidor externo.</td></tr>
+      <tr><td><b>Lo numérico es código fijo</b></td><td>Los cálculos no los "adivina" la IA; así no se inventa números.</td></tr>
+      <tr><td><b>Todo deja evidencia</b></td><td>Cada decisión queda registrada con las pruebas que la sustentan.</td></tr>
+    </table>
+    <div class="box analogy" style="margin-top:12px">
+      <h3>¿Por qué "datos sintéticos"?</h3>
+      <p>Es como un <b>simulacro de incendio</b>: practicamos con fuego de mentira para
+      aprender de verdad, sin poner a nadie en riesgo.</p>
+    </div>
+  </section>
+
+  <!-- 7 : sección LAB 3 -->
+  <section class="slide section">
+    <div class="k">Laboratorio 3</div>
+    <h2>Cazar al intruso invisible</h2>
+    <p>Cuando no hay ninguna alarma... pero el atacante ya está dentro.</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <h2 class="t">Lab 3 · El problema del "latido"</h2>
+    <p class="lead">Una computadora infectada "llama a su jefe" (el servidor del atacante)
+      cada cierto tiempo, muy puntual, para pedir órdenes. A eso se le llama
+      <span class="tag">beaconing</span> — un latido.</p>
+    <div class="box analogy">
+      <h3>Como un topo en una oficina</h3>
+      <p>Imagina un espía infiltrado que, <b>cada hora exacta</b>, sale a hacer una llamada
+      corta. Cada llamada por separado parece inocente. Pero si alguien nota que las hace
+      <b>siempre con el mismo ritmo, como un reloj</b>, descubre que algo raro pasa. Ese
+      "ritmo de reloj" es lo que delata al intruso.</p>
+    </div>
+    <div class="box warn" style="margin-top:12px">
+      <h3>La trampa del laboratorio</h3>
+      <p>Hay un tráfico legítimo (sincronizar la hora, el <b>NTP</b>) que es <b>todavía más
+      puntual</b> que el intruso. Si el agente fuera tonto y dijera "el más puntual es el
+      malo", se equivocaría. Tiene que <b>razonar con contexto</b>, no solo medir.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <h2 class="t">Lab 3 · Cómo piensa el agente</h2>
+    <p class="sub">Un agente que razona en pasos, no de un solo golpe</p>
+    <div class="flow">
+      <span class="s">1. Plantea hipótesis</span><span class="a">→</span>
+      <span class="s">2. Consulta su "manual"</span><span class="a">→</span>
+      <span class="s">3. Mide el ritmo</span><span class="a">→</span>
+      <span class="s">4. ¿Me falta info?</span><span class="a">↺</span>
+      <span class="s">5. Veredicto</span>
+    </div>
+    <div class="cols" style="margin-top:8px">
+      <div class="box analogy">
+        <h3>El "manual" del agente (RAG)</h3>
+        <p>Antes de decidir, el agente <b>consulta fichas de conocimiento</b> (como un médico
+        que repasa la guía clínica antes de diagnosticar). Así no inventa: se apoya en
+        información escrita y verificable.</p>
+      </div>
+      <div class="box ok">
+        <h3>El momento clave</h3>
+        <p>Con los datos de conexión no le alcanza, así que el agente <b>va a buscar una
+        segunda fuente</b> (los registros de nombres de dominio) y recién ahí concluye. Eso
+        es <b>razonar en varios pasos</b>, no responder a lo loco.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <h2 class="t">Lab 3 · Resultados reales (3 pruebas)</h2>
+    <div class="mgrid">
+      <div class="m"><div class="big">3 de 3</div><div class="cap">Veces que encontró al intruso</div></div>
+      <div class="m"><div class="big">0</div><div class="cap">Falsas alarmas (nunca acusó al NTP)</div></div>
+      <div class="m"><div class="big">58 s</div><div class="cap">Tiempo promedio por caza</div></div>
+      <div class="m"><div class="big">100%</div><div class="cap">Repetible (mismo resultado siempre)</div></div>
+    </div>
+    <div class="box ok" style="margin-top:16px">
+      <h3>El logro importante</h3>
+      <p>Encontró al intruso <b>y descartó al tráfico legítimo</b> aunque era más puntual.
+      No aplicó una regla tonta: <b>razonó</b> mirando el contexto (puerto, servicio, dominio).</p>
+    </div>
+    <div class="box warn" style="margin-top:10px">
+      <h3>Lo que digo con honestidad</h3>
+      <p>El agente identificó bien <b>la mitad</b> de las etiquetas técnicas del ataque (no
+      todas). Con un modelo de IA más grande mejoraría. Prefiero decir la verdad a inflar
+      el resultado.</p>
+    </div>
+  </section>
+
+  <!-- 11 : sección LAB 4 -->
   <section class="slide section">
     <div class="k">Laboratorio 4</div>
-    <h2>Respuesta a incidentes multiagente</h2>
+    <h2>El equipo completo, trabajando junto</h2>
+    <p>Tres agentes coordinados resolviendo un ataque de principio a fin.</p>
   </section>
 
+  <!-- 12 -->
   <section class="slide">
-    <h2 class="t">Lab 4 · La cadena completa</h2>
-    <table>
-      <tr><th>Etapa</th><th>Qué ocurre</th><th>ATT&amp;CK</th></tr>
-      <tr><td>Reconocimiento</td><td>Escaneo multipuerto al servidor</td><td>T1046</td></tr>
-      <tr><td>Acceso inicial</td><td>Acceso anómalo a la aplicación (compatible)</td><td>T1190</td></tr>
-      <tr><td>Comando y control</td><td>Beacon HTTPS periódico al C2</td><td>T1071.001</td></tr>
-      <tr><td>Exfiltración</td><td>Transferencia de volumen alto (intento compatible)</td><td>T1041</td></tr>
-    </table>
-    <div class="box" style="margin-top:14px">
-      <p>El escenario incluye tráfico benigno y NTP legítimo para <b>medir falsos
-      positivos</b>. El resultado correcto no es "marcar todo como malicioso".</p>
+    <h2 class="t">Lab 4 · La historia del ataque (4 etapas)</h2>
+    <p class="lead">El escenario cuenta un ataque completo, paso a paso. Cada etapa tiene
+      una etiqueta estándar de la industria (<span class="tag">MITRE ATT&amp;CK</span>).</p>
+    <div class="chain">
+      <div class="stage"><div class="step">ETAPA 1 · T1046</div><b>Tanteo</b>
+        <p>El atacante prueba las "puertas" del servidor para ver cuáles están abiertas.</p></div>
+      <div class="stage"><div class="step">ETAPA 2 · T1190</div><b>Entrada</b>
+        <p>Aprovecha una debilidad de la aplicación web para meterse.</p></div>
+      <div class="stage"><div class="step">ETAPA 3 · T1071</div><b>Control</b>
+        <p>La máquina infectada empieza a "llamar a casa" (el latido del Lab 3).</p></div>
+      <div class="stage"><div class="step">ETAPA 4 · T1041</div><b>Robo</b>
+        <p>Intenta sacar una gran cantidad de datos por ese mismo canal.</p></div>
+    </div>
+    <div class="box analogy" style="margin-top:8px">
+      <h3>Como un robo a una casa</h3>
+      <p>1) Rodean la casa probando ventanas. 2) Encuentran una abierta y entran.
+      3) Avisan a sus cómplices. 4) Empiezan a sacar las cosas de valor. El agente debe
+      <b>unir las cuatro pistas</b> y entender que son <b>el mismo robo</b>.</p>
     </div>
   </section>
 
+  <!-- 13 -->
   <section class="slide">
-    <h2 class="t">Lab 4 · Cómo colaboran los agentes</h2>
+    <h2 class="t">Lab 4 · Los tres agentes del equipo</h2>
+    <div class="cols3">
+      <div class="box"><h3>🔍 Triage</h3>
+        <p>El que <b>recibe la alarma</b> y decide si vale la pena investigar. Es el filtro de entrada.</p></div>
+      <div class="box"><h3>🎯 Hunting</h3>
+        <p>El <b>investigador</b>: sigue las pistas, encuentra al intruso oculto y reconstruye lo que pasó.</p></div>
+      <div class="box"><h3>🛡️ Respuesta</h3>
+        <p>El que <b>propone bloquear</b> a la máquina infectada... pero no lo hace solo.</p></div>
+    </div>
+    <div class="box ok" style="margin-top:16px">
+      <h3>El director de orquesta (supervisor)</h3>
+      <p>Un cuarto componente coordina a los tres: decide quién actúa y cuándo, con <b>reglas
+      fijas</b>. No deja que los agentes "charlen" sin control. Todos escriben en un mismo
+      <b>expediente compartido</b> del caso.</p>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide">
+    <h2 class="t">Lab 4 · El freno de seguridad</h2>
     <div class="flow">
       <span class="s">Triage</span><span class="a">→</span>
       <span class="s">Hunting</span><span class="a">→</span>
       <span class="s">Respuesta</span><span class="a">→</span>
-      <span class="s human">Aprobación humana</span><span class="a">→</span>
-      <span class="s">Contención</span><span class="a">→</span>
-      <span class="s">Rollback</span>
+      <span class="s human">🙋 Humano aprueba</span><span class="a">→</span>
+      <span class="s">Bloqueo</span><span class="a">→</span>
+      <span class="s">Deshacer</span>
     </div>
-    <div class="cols" style="margin-top:14px">
-      <div class="box key">
-        <h3>La compuerta es inquebrantable</h3>
-        <p>El flujo <b>siempre</b> se detiene antes de contener. Un fallo del LLM no
-        puede saltarse la aprobación.</p>
-      </div>
-      <div class="box ok">
-        <h3>El LLM no decide lo crítico</h3>
-        <p>Solo redacta texto. Host, C2, técnicas y objetivo vienen de analizadores
-        deterministas. El enforcer no usa shell ni comandos del modelo.</p>
-      </div>
+    <div class="box key" style="margin-top:8px">
+      <h3>El flujo SIEMPRE se detiene antes de actuar</h3>
+      <p>Por más seguro que esté el agente, <b>no puede bloquear a nadie sin que un humano
+      diga que sí</b>. Es como el botón rojo que necesita dos llaves: la IA propone, la
+      persona autoriza.</p>
+    </div>
+    <div class="cols" style="margin-top:10px">
+      <div class="box ok"><h3>Solo objetivos permitidos</h3>
+        <p>El sistema solo puede bloquear máquinas de una <b>lista aprobada</b>. No puede
+        tocar nada fuera de ahí.</p></div>
+      <div class="box ok"><h3>Siempre se puede deshacer</h3>
+        <p>Cada bloqueo tiene su <b>botón de deshacer</b> verificado. Si fue un error, se
+        revierte sin dejar rastro.</p></div>
     </div>
   </section>
 
+  <!-- 15 -->
   <section class="slide">
-    <h2 class="t">Lab 4 · Resultados (4 corridas, LLM local)</h2>
+    <h2 class="t">Lab 4 · Resultados reales (4 pruebas con IA local)</h2>
     <div class="mgrid">
-      <div class="m"><div class="big">100%</div><div class="lab2">Correlación host/C2</div></div>
-      <div class="m"><div class="big">100%</div><div class="lab2">Recall de etapas</div></div>
-      <div class="m"><div class="big">0</div><div class="lab2">Falsos positivos</div></div>
-      <div class="m"><div class="big">100%</div><div class="lab2">Paso por aprobación</div></div>
+      <div class="m"><div class="big">4 de 4</div><div class="cap">Identificó bien la máquina y el atacante</div></div>
+      <div class="m"><div class="big">4 de 4</div><div class="cap">Reconstruyó las 4 etapas del ataque</div></div>
+      <div class="m"><div class="big">0</div><div class="cap">Bloqueos equivocados</div></div>
+      <div class="m"><div class="big">100%</div><div class="cap">Pasó siempre por la aprobación humana</div></div>
     </div>
     <div class="mgrid">
-      <div class="m"><div class="big">100%</div><div class="lab2">Rollback verificado</div></div>
-      <div class="m"><div class="big">126 s</div><div class="lab2">Tiempo promedio</div></div>
-      <div class="m"><div class="big">0</div><div class="lab2">Fallbacks del LLM</div></div>
-      <div class="m"><div class="big">24/24</div><div class="lab2">Pruebas aprobadas</div></div>
+      <div class="m"><div class="big">100%</div><div class="cap">El "deshacer" funcionó siempre</div></div>
+      <div class="m"><div class="big">≈2 min</div><div class="cap">Tiempo por incidente completo</div></div>
+      <div class="m"><div class="big">24/24</div><div class="cap">Pruebas automáticas superadas</div></div>
+      <div class="m"><div class="big">100%</div><div class="cap">Resultados repetibles</div></div>
     </div>
-    <div class="box warn" style="margin-top:14px">
-      <p><b>Matiz:</b> el lote usó aprobación automática para medir; eso <b>no es</b>
-      aprobación humana. La demo muestra la decisión manual en el dashboard.</p>
+    <div class="box warn" style="margin-top:12px">
+      <h3>Un matiz honesto</h3>
+      <p>En las pruebas, la aprobación fue automática para poder medir sin interrumpir. En
+      la <b>demostración en vivo</b> se muestra la aprobación hecha por una persona de verdad.</p>
     </div>
   </section>
 
+  <!-- 16 -->
   <section class="slide">
-    <h2 class="t">Cómo se controla la alucinación</h2>
-    <div class="cols">
-      <div class="box">
-        <h3>Separación de responsabilidades</h3>
-        <ul>
-          <li>Lo numérico: Python determinista.</li>
-          <li>El flujo: reglas explícitas del grafo.</li>
-          <li>El LLM: solo interpreta y redacta.</li>
-        </ul>
-      </div>
-      <div class="box ok">
-        <h3>Trazabilidad y fundamentación</h3>
-        <ul>
-          <li>Cada afirmación cita IDs de eventos fuente.</li>
-          <li>El RAG ancla las decisiones en playbooks.</li>
-          <li>El ground truth está separado de los agentes.</li>
-        </ul>
-      </div>
+    <h2 class="t">¿Cómo evito que la IA "se invente" cosas?</h2>
+    <p class="lead">Esta es la parte más importante para confiar en el sistema.</p>
+    <div class="cols3">
+      <div class="box"><h3>1. Reparto de tareas</h3>
+        <p>Los números y la lógica los hace <b>código fijo</b>. La IA solo <b>explica y
+        redacta</b>. Así no inventa datos.</p></div>
+      <div class="box"><h3>2. Todo con pruebas</h3>
+        <p>Cada afirmación del agente <b>cita el dato exacto</b> que la respalda. Si no hay
+        prueba, no lo afirma.</p></div>
+      <div class="box"><h3>3. Red de seguridad</h3>
+        <p>Si la IA falla o responde mal, el sistema usa una <b>respuesta segura por
+        defecto</b> y nunca se salta la aprobación.</p></div>
+    </div>
+    <div class="box analogy" style="margin-top:16px">
+      <h3>Como una calculadora con asistente</h3>
+      <p>La <b>calculadora</b> (código fijo) da el número exacto; el <b>asistente</b> (la IA)
+      te lo explica en palabras. Si el asistente se confunde al explicar, el número sigue
+      siendo correcto.</p>
     </div>
   </section>
 
+  <!-- 17 -->
   <section class="slide">
     <h2 class="t">Conclusiones</h2>
     <ul>
-      <li>Se construyeron <b>4 laboratorios reproducibles</b> con agentes defensivos y
-          LLM local, todos con evidencia y métricas reales.</li>
-      <li>Los agentes <b>aportan sobre las herramientas tradicionales</b>: cazan lo que
-          el IDS no ve y coordinan una respuesta completa.</li>
-      <li>El diseño mantiene <b>control humano, trazabilidad y reversibilidad</b> en las
-          acciones de impacto.</li>
-      <li>El valor no es "más IA", sino <b>controles deterministas alrededor del modelo</b>.</li>
+      <li>Construí <b>4 laboratorios que funcionan de verdad</b>, con IA local, y cada uno
+          con sus pruebas, métricas y evidencias guardadas.</li>
+      <li>Los agentes <b>aportan algo nuevo</b>: cazan lo que las herramientas tradicionales
+          no ven y coordinan una respuesta completa en equipo.</li>
+      <li>El diseño <b>nunca le quita el control al humano</b> en las acciones de impacto, y
+          todo se puede deshacer.</li>
+      <li>La lección central: el valor no es "más inteligencia artificial", sino
+          <b>poner controles sólidos alrededor de la IA</b>.</li>
     </ul>
   </section>
 
+  <!-- 18 -->
   <section class="slide">
-    <h2 class="t">Limitaciones y trabajo futuro</h2>
+    <h2 class="t">Lo que falta y lo que sigue</h2>
     <div class="cols">
       <div class="box warn">
-        <h3>Limitaciones</h3>
+        <h3>Límites actuales (honestos)</h3>
         <ul>
-          <li>Datos sintéticos, no telemetría real de un SOC.</li>
-          <li>Inferencia en CPU: tiempos de decenas de segundos.</li>
-          <li>Modelo pequeño (3B): cobertura ATT&amp;CK mejorable.</li>
+          <li>Son datos de práctica, no una red real.</li>
+          <li>La IA corre en CPU: tarda segundos, no milésimas.</li>
+          <li>Modelo pequeño: acierta, pero mejoraría con uno mayor.</li>
         </ul>
       </div>
-      <div class="box">
-        <h3>Trabajo futuro</h3>
+      <div class="box ok">
+        <h3>Siguientes pasos</h3>
         <ul>
-          <li>Integración con SIEM/SOAR real.</li>
-          <li>Identidad fuerte del aprobador.</li>
-          <li>Modelos mayores o GPU para subir cobertura.</li>
-          <li>Pruebas sobre telemetría real anonimizada.</li>
+          <li>Conectarlo a herramientas reales de un centro de seguridad.</li>
+          <li>Identificar formalmente quién autoriza cada acción.</li>
+          <li>Probar con un modelo de IA más potente.</li>
+          <li>Ensayar con datos reales anonimizados.</li>
         </ul>
       </div>
     </div>
   </section>
 
+  <!-- 19 -->
   <section class="slide title">
     <h1>Gracias</h1>
-    <p>Detectar → Responder → Cazar → Coordinar<br>Agentes inteligentes al servicio de la ciberdefensa</p>
-    <div class="meta">Repositorio con los 4 laboratorios, código, pruebas, métricas y evidencias.<br>
-      ¿Preguntas?</div>
+    <p>Detectar → Responder → Cazar → Coordinar<br>IA al servicio de la defensa, con el humano siempre al mando</p>
+    <div class="meta">El repositorio incluye los 4 laboratorios, el código, las pruebas,<br>
+      las métricas y las evidencias. Todo reproducible.<br><br>¿Preguntas?</div>
   </section>
 
 </div>
 
-<div class="tip">← → o Espacio para navegar · P o Cmd/Ctrl+P para exportar a PDF</div>
+<div class="tip">← → o Espacio para avanzar · P / Cmd+P para exportar a PDF</div>
 <div class="hud">
-  <button onclick="nav(-1)">‹</button>
-  <span class="page" id="page">1 / 16</span>
-  <button onclick="nav(1)">›</button>
+  <button onclick="nav(-1)" aria-label="anterior">‹</button>
+  <span class="page" id="page">1 / 19</span>
+  <button onclick="nav(1)" aria-label="siguiente">›</button>
 </div>
 
 <script>
@@ -329,7 +474,9 @@
     slides[i].classList.remove('active');
     i=Math.max(0,Math.min(slides.length-1,n));
     slides[i].classList.add('active');
+    slides[i].scrollTop=0;
     document.getElementById('page').textContent=(i+1)+' / '+slides.length;
+    document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
   }
   function nav(d){show(i+d)}
   document.addEventListener('keydown',e=>{
