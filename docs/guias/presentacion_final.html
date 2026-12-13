@@ -143,15 +143,15 @@
     <div class="grid3">
       <div class="card accent"><h3>① El porqué</h3><p>El problema real de un centro de seguridad y qué es un "agente" de IA, sin tecnicismos.</p></div>
       <div class="card accent"><h3>② Los 4 laboratorios</h3><p>De detectar a coordinar. Cada uno sube un escalón, con su demo y sus números reales.</p></div>
-      <div class="card accent"><h3>③ La confianza</h3><p>Cómo evito que la IA invente, cómo mido todo y por qué es reproducible.</p></div>
+      <div class="card accent"><h3>③ La confianza</h3><p>Cómo se evita que la IA invente, cómo se mide todo y por qué es reproducible.</p></div>
     </div>
-    <p class="lead muted" style="margin-top:18px">Cada concepto aparece <b>dos veces</b>: primero con una analogía
-      para todo público, luego con el detalle técnico para quien quiera profundizar.</p>
+    <p class="lead muted" style="margin-top:18px">Cada idea se presenta primero con una analogía cercana y
+      luego con el detalle técnico, para seguir la charla a cualquier nivel.</p>
   </section>
 
   <section class="slide">
     <div class="kicker">Objetivos del proyecto</div>
-    <h2>Qué me propuse <span class="u">demostrar</span></h2>
+    <h2>Qué busca <span class="u">este proyecto</span></h2>
     <div class="rule"></div>
     <div class="grid2">
       <div class="card accent"><h3>🎯 Objetivo general</h3>
@@ -162,12 +162,12 @@
           <li>Construir <b>4 escenarios</b> controlados con datos sintéticos.</li>
           <li>Medir cada uno con <b>métricas objetivas</b> y evidencia guardada.</li>
           <li>Mantener el <b>control humano</b> sobre las acciones de impacto.</li>
-          <li>Evitar que la IA <b>invente</b> información (anti-alucinación).</li>
+          <li>Garantizar que la IA no <b>invente</b> información (anti-alucinación).</li>
         </ul></div>
     </div>
     <div class="card analogy" style="margin-top:14px"><h3>El hilo conductor</h3>
-      <p>Responder una sola pregunta: <b>¿puede la IA ayudar a defender una red de forma
-      confiable, repetible y segura, sin quitarle el mando al humano?</b></p></div>
+      <p>Todo el proyecto responde una sola pregunta: <b>¿puede la IA ayudar a defender una red
+      de forma confiable, repetible y segura, sin quitarle el mando al humano?</b></p></div>
   </section>
   <section class="slide">
     <div class="kicker">El porqué · 1 de 2</div>
@@ -308,7 +308,7 @@
           <div class="kpi g"><div class="n">100 %</div><div class="c">precisión y recall (F1 = 1,0)</div></div>
           <div class="kpi g"><div class="n">100 %</div><div class="c">técnicas cubiertas</div></div>
         </div>
-        <div class="card ok" style="margin-top:14px"><h3>Lectura</h3>
+        <div class="card ok" style="margin-top:14px"><h3>Interpretación</h3>
           <p>Detecta el escaneo <b>casi al instante</b> y sin falsas alarmas, porque el
           volumen de intentos lo delata enseguida.</p></div>
       </div>
@@ -377,8 +377,7 @@
       <div class="cap">Cada línea es una conexión. La regularidad perfecta de abajo es la pista. Se mide con el <b>coeficiente de variación (CV)</b>: cuanto más bajo, más regular.</div>
     </div>
     <div class="card warn"><h3>La trampa del laboratorio</h3>
-      <p>El tráfico de hora (<b>NTP</b>) es <b>aún más puntual</b> que el beacon. Si el
-      agente fuera tonto marcaría al inocente. Debe <b>razonar con contexto</b>, no solo medir.</p></div>
+      <p>El tráfico de hora (<b>NTP</b>) es <b>aún más puntual</b> que el beacon. Si solo midiera la regularidad, marcaría al inocente. Debe <b>razonar con contexto</b>, no solo medir.</p></div>
   </section>
   <section class="slide">
     <div class="kicker">Laboratorio 3 · Hunting · cómo razona</div>
@@ -440,9 +439,9 @@
         <div class="cap">Estable entre corridas: el cuello de botella es la IA en CPU.</div>
       </div>
     </div>
-    <div class="card warn" style="margin-top:12px"><h3>Honestidad</h3>
-      <p>Acertó la mitad de las etiquetas técnicas del ataque (cobertura 0,50). Con un
-      modelo de IA mayor mejoraría. Prefiero decir la verdad a inflar el dato.</p></div>
+    <div class="card warn" style="margin-top:12px"><h3>Límite observado</h3>
+      <p>Identificó la mitad de las etiquetas técnicas del ataque (cobertura 0,50). Un modelo
+      de IA mayor elevaría esa cifra.</p></div>
   </section>
   <section class="slide divider">
     <div class="kicker">Acto 4</div>
@@ -482,7 +481,7 @@
       </svg>
       <div class="cap">Como un robo a una casa. El agente debe unir las 4 pistas y entender que son <b>el mismo robo</b>.</div>
     </div>
-    <div class="card warn"><h3>Honestidad del alcance</h3>
+    <div class="card warn"><h3>Alcance del escenario</h3>
       <p>No se ejecuta ningún ataque real: solo se escribe <b>telemetría sintética</b>. Las
       etapas 2 y 4 se representan como comportamiento "compatible", y el informe conserva esa incertidumbre.</p></div>
   </section>
@@ -560,9 +559,9 @@
         <div class="cap">Promedio ≈ 126 s por incidente, en CPU y sin claves externas.</div>
       </div>
     </div>
-    <div class="card warn" style="margin-top:12px"><h3>Un matiz honesto</h3>
+    <div class="card warn" style="margin-top:12px"><h3>Aclaración sobre la medición</h3>
       <p>En las pruebas la aprobación fue automática para poder medir sin interrumpir. En la
-      <b>demo en vivo</b> se muestra la aprobación hecha por una persona de verdad.</p></div>
+      <b>demostración en vivo</b> la aprobación la realiza una persona.</p></div>
   </section>
   <section class="slide divider">
     <div class="kicker">Síntesis</div>
@@ -588,8 +587,8 @@
   </section>
 
   <section class="slide">
-    <div class="kicker">La pregunta del jurado</div>
-    <h2>¿Cómo evito que la IA <span class="u">se invente cosas</span>?</h2>
+    <div class="kicker">Confianza en el sistema</div>
+    <h2>Cómo se evita que la IA <span class="u">invente información</span></h2>
     <div class="rule"></div>
     <div class="grid3">
       <div class="card accent"><h3>1. Reparto de tareas</h3><p>Los números y la lógica los hace <b>código fijo</b>. La IA solo explica y redacta.</p></div>
@@ -627,11 +626,11 @@
   </section>
 
   <section class="slide">
-    <div class="kicker">Honestidad</div>
+    <div class="kicker">Alcance y proyección</div>
     <h2>Límites actuales y <span class="u">trabajo futuro</span></h2>
     <div class="rule"></div>
     <div class="grid2">
-      <div class="card warn"><h3>Límites (dichos de frente)</h3>
+      <div class="card warn"><h3>Límites actuales</h3>
         <ul>
           <li>Son datos de práctica, no una red real.</li>
           <li>La IA corre en CPU: tarda segundos, no milésimas.</li>
