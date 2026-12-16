@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa mental — Agentes Inteligentes en Ciberdefensa</title>
+<style>
+  :root{
+    --bg:#0b1322; --panel:#13233c; --linea:#26405f; --tinta:#e8eef6; --suave:#9fb2c9;
+    --azul:#3b82f6; --cyan:#22d3ee; --verde:#34d399; --ambar:#f59e0b; --rojo:#f87171;
+    --morado:#a78bfa; --rosa:#f472b6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);
+       background:radial-gradient(1200px 600px at 20% -10%,rgba(59,130,246,.14),transparent 60%),
+                  radial-gradient(1000px 500px at 110% 120%,rgba(167,139,250,.14),transparent 55%),
+                  linear-gradient(160deg,#0b1322,#0f1b2e);min-height:100vh}
+  header{padding:28px 6vw 10px}
+  .kicker{color:var(--cyan);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+  h1{font-size:1.9rem;margin-top:6px}
+  header p{color:var(--suave);margin-top:6px;max-width:900px;line-height:1.5}
+  main{padding:10px 4vw 40px;max-width:1280px;margin:0 auto}
+  .mapwrap{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:12px;margin-top:14px}
+  .mapwrap svg{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 2px;font-size:.88rem;color:var(--suave)}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  h2{font-size:1.35rem;margin:30px 0 6px}
+  h2 .u{color:var(--cyan)}
+  .rule{height:4px;width:66px;background:linear-gradient(90deg,var(--cyan),var(--morado));border-radius:3px;margin-bottom:16px}
+
+  .maphint{color:var(--suave);font-size:.9rem;text-align:center;margin:2px 0 10px}
+  .techstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:4px 10px 8px}
+  .tech{border:1px solid var(--linea);border-radius:12px;padding:10px 6px;text-align:center;background:#0f1b2e}
+  .tech span{display:block;font-size:1.4rem}.tech b{display:block;font-size:.82rem;color:#fff;margin-top:2px}.tech small{color:var(--suave);font-size:.7rem}
+  .tech.docker{border-top:3px solid var(--cyan)} .tech.ollama{border-top:3px solid var(--verde)}
+  .tech.attack{border-top:3px solid var(--rojo)} .tech.data{border-top:3px solid var(--ambar)}
+  .tech.evidence{border-top:3px solid var(--morado)}
+  @media(max-width:720px){.techstrip{grid-template-columns:repeat(2,1fr)}.maphint{font-size:.8rem}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .term{background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:13px 15px;border-left:4px solid var(--azul)}
+  .term.infra{border-left-color:var(--cyan)} .term.ia{border-left-color:var(--morado)}
+  .term.atk{border-left-color:var(--rojo)} .term.met{border-left-color:var(--ambar)}
+  .term b{color:#fff;display:block;margin-bottom:3px}
+  .term p{color:var(--suave);font-size:.9rem;line-height:1.4}
+
+  details.gloss{background:var(--panel);border:1px solid var(--linea);border-radius:12px;margin:12px 0;padding:0 14px}
+  details.gloss summary{cursor:pointer;padding:13px 4px;font-weight:700;color:#fff;list-style:none}
+  details.gloss summary::-webkit-details-marker{display:none}
+  details.gloss summary::after{content:"＋";float:right;color:var(--cyan);font-size:1.25rem}
+  details.gloss[open] summary::after{content:"−"}
+  details.gloss .grid{padding:0 0 14px}
+  footer{color:#5b7088;font-size:.8rem;text-align:center;padding:20px}
+  @media print{body{background:#fff;color:#111}.term{background:#fafafa}.mapwrap{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Mapa mental · estudio rápido</div>
+  <h1>Agentes Inteligentes en Ciberdefensa</h1>
+  <p>La analogía del <b>edificio vigilado</b> en el centro, las 4 misiones (laboratorios)
+     como ramas, las tecnologías que las sostienen y cómo se conectan entre sí.</p>
+</header>
+<main>
+  <div class="mapwrap">
+    <div class="maphint">Lee desde el centro hacia afuera: <b>la red</b> → <b>las cuatro misiones</b> → <b>las tecnologías compartidas</b>.</div>
+    <svg viewBox="0 0 1180 570" role="img" aria-label="Mapa mental gráfico del proyecto">
+      <defs>
+        <radialGradient id="coreVisual" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#22436a"/><stop offset="1" stop-color="#13233c"/></radialGradient>
+        <filter id="shadowVisual"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+      </defs>
+      <!-- Conexiones -->
+      <g fill="none" stroke="#385878" stroke-width="3" stroke-linecap="round">
+        <path d="M495 275 C365 230,300 170,210 150"/><path d="M685 275 C815 230,880 170,970 150"/>
+        <path d="M495 325 C365 380,300 430,210 440"/><path d="M685 325 C815 380,880 430,970 440"/>
+      </g>
+      <!-- Centro -->
+      <g filter="url(#shadowVisual)">
+        <circle cx="590" cy="300" r="105" fill="url(#coreVisual)" stroke="#22d3ee" stroke-width="3"/>
+        <text x="590" y="276" text-anchor="middle" font-size="42">🏢</text>
+        <text x="590" y="318" text-anchor="middle" font-size="18" fill="#fff" font-weight="800">La red</text>
+        <text x="590" y="342" text-anchor="middle" font-size="12" fill="#9fb2c9">edificio vigilado</text>
+        <text x="590" y="368" text-anchor="middle" font-size="12" fill="#22d3ee">📷 sensores · 🚨 alertas · 👮 agentes</text>
+      </g>
+      <!-- Lab 1 -->
+      <g filter="url(#shadowVisual)"><circle cx="175" cy="140" r="82" fill="#13233c" stroke="#3b82f6" stroke-width="3"/>
+        <text x="175" y="125" text-anchor="middle" font-size="34">🛰️</text><text x="175" y="158" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">LAB 1</text>
+        <text x="175" y="180" text-anchor="middle" font-size="12" fill="#60a5fa">DETECTAR</text><text x="175" y="202" text-anchor="middle" font-size="10" fill="#9fb2c9">"tantear puertas"</text></g>
+      <!-- Lab 3 -->
+      <g filter="url(#shadowVisual)"><circle cx="1005" cy="140" r="82" fill="#13233c" stroke="#a78bfa" stroke-width="3"/>
+        <text x="1005" y="125" text-anchor="middle" font-size="34">🎯</text><text x="1005" y="158" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">LAB 3</text>
+        <text x="1005" y="180" text-anchor="middle" font-size="12" fill="#c4b5fd">CAZAR</text><text x="1005" y="202" text-anchor="middle" font-size="10" fill="#9fb2c9">"latido oculto"</text></g>
+      <!-- Lab 2 -->
+      <g filter="url(#shadowVisual)"><circle cx="175" cy="455" r="82" fill="#13233c" stroke="#34d399" stroke-width="3"/>
+        <text x="175" y="440" text-anchor="middle" font-size="34">🛡️</text><text x="175" y="473" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">LAB 2</text>
+        <text x="175" y="495" text-anchor="middle" font-size="12" fill="#6ee7b7">RESPONDER</text><text x="175" y="517" text-anchor="middle" font-size="10" fill="#9fb2c9">"cerrar la puerta"</text></g>
+      <!-- Lab 4 -->
+      <g filter="url(#shadowVisual)"><circle cx="1005" cy="455" r="82" fill="#182d4a" stroke="#f472b6" stroke-width="3"/>
+        <text x="1005" y="440" text-anchor="middle" font-size="34">🤝</text><text x="1005" y="473" text-anchor="middle" font-size="15" fill="#fff" font-weight="800">LAB 4</text>
+        <text x="1005" y="495" text-anchor="middle" font-size="12" fill="#f9a8d4">COORDINAR</text><text x="1005" y="517" text-anchor="middle" font-size="10" fill="#9fb2c9">"equipo completo"</text></g>
+      <!-- Etiquetas mínimas de tecnología -->
+      <g font-size="11" fill="#9fb2c9" text-anchor="middle">
+        <text x="345" y="188">Suricata · ReAct</text><text x="835" y="188">RAG · LangGraph</text>
+        <text x="345" y="432">Firewall · aprobación</text><text x="835" y="432">3 agentes · supervisor</text>
+      </g>
+    </svg>
+    <div class="techstrip">
+      <div class="tech docker"><span>🐳</span><b>Docker</b><small>reproducible</small></div>
+      <div class="tech ollama"><span>🧠</span><b>Ollama</b><small>IA local</small></div>
+      <div class="tech attack"><span>🎯</span><b>MITRE ATT&amp;CK</b><small>lenguaje común</small></div>
+      <div class="tech data"><span>🧪</span><b>Datos sintéticos</b><small>sin riesgo</small></div>
+      <div class="tech evidence"><span>🧾</span><b>Evidencia</b><small>trazabilidad</small></div>
+    </div>
+  </div>
+
+  <h2>Glosario <span class="u">conectado</span></h2>
+  <div class="rule"></div>
+
+  <details class="gloss">
+    <summary>🏢 La analogía del edificio</summary>
+    <div class="grid">
+    <div class="term infra"><b>Edificio = la red</b><p>El sistema que defendemos. Dentro viven servidores y equipos (las "oficinas").</p></div>
+    <div class="term infra"><b>Cámaras = sensores (IDS)</b><p>Suricata y Zeek observan el tráfico y generan registros y alertas.</p></div>
+    <div class="term infra"><b>Alarmas = alertas</b><p>Avisos cuando algo parece raro. El problema: son miles al día.</p></div>
+    <div class="term infra"><b>Guardias = agentes de IA</b><p>No se cansan, revisan todo y explican sus decisiones. Pero piden permiso para lo delicado.</p></div>
+    <div class="term infra"><b>Jefe de turno = supervisor</b><p>Coordina a varios guardias y autoriza las acciones de impacto (Lab 4).</p></div>
+    </div>
+  </details>
+
+  <details class="gloss">
+    <summary>⚔️ Ataque y defensa</summary>
+    <div class="grid">
+    <div class="term atk"><b>Reconocimiento</b><p>1ª fase: el atacante "tantea las puertas" (escanea puertos y servicios).</p></div>
+    <div class="term atk"><b>C2 (Command &amp; Control)</b><p>El servidor del atacante que da órdenes a la máquina infectada. "El jefe del espía".</p></div>
+    <div class="term atk"><b>Beaconing (el latido)</b><p>La máquina infectada llama a su C2 a intervalos muy regulares. El ritmo de reloj la delata.</p></div>
+    <div class="term atk"><b>Exfiltración</b><p>Robo de datos: sacar información de la red hacia afuera.</p></div>
+    <div class="term atk"><b>Falso positivo</b><p>Acusar a un inocente (ej. el tráfico NTP de la hora). El objetivo es cero.</p></div>
+    <div class="term atk"><b>MITRE ATT&amp;CK</b><p>Catálogo mundial de técnicas de ataque con códigos (T1046, T1071...). Un idioma común.</p></div>
+    </div>
+  </details>
+
+  <details class="gloss">
+    <summary>🧠 Inteligencia artificial</summary>
+    <div class="grid">
+    <div class="term ia"><b>Agente inteligente</b><p>Programa de IA que investiga una tarea con herramientas y decide, dejando constancia. Como un detective.</p></div>
+    <div class="term ia"><b>LLM · Ollama</b><p>El modelo de lenguaje (llama3.2:3b) que razona y redacta, corriendo local y sin internet.</p></div>
+    <div class="term ia"><b>ReAct</b><p>Patrón razonar → actuar → observar, en ciclo (Labs 1 y 2).</p></div>
+    <div class="term ia"><b>LangGraph</b><p>Arma el agente como un grafo de pasos con memoria, no como un solo prompt (Labs 3 y 4).</p></div>
+    <div class="term ia"><b>RAG + Chroma</b><p>El agente consulta un "manual" de conocimiento antes de decidir, para no inventar.</p></div>
+    <div class="term ia"><b>Ciclo de refinamiento</b><p>Si falta evidencia, el agente va a buscar más (en Lab 3 trae el DNS).</p></div>
+    <div class="term ia"><b>Alucinación</b><p>Cuando la IA "se inventa" algo. Se evita separando cálculo (código) de redacción (IA).</p></div>
+    <div class="term ia"><b>Human-in-the-loop</b><p>La IA propone; un humano autoriza lo de impacto. El "botón de dos llaves".</p></div>
+    </div>
+  </details>
+
+  <details class="gloss">
+    <summary>📏 Cómo se mide</summary>
+    <div class="grid">
+    <div class="term met"><b>MTTD</b><p>Tiempo medio en detectar el ataque.</p></div>
+    <div class="term met"><b>MTTR</b><p>Tiempo medio en responder/contener.</p></div>
+    <div class="term met"><b>Precisión / Recall / F1</b><p>Aciertos sobre lo marcado / amenazas halladas / equilibrio (1,0 = perfecto).</p></div>
+    <div class="term met"><b>Cobertura ATT&amp;CK</b><p>Qué proporción de técnicas del ataque identificó.</p></div>
+    <div class="term met"><b>Ground truth</b><p>La verdad conocida, guardada aparte, para medir sin trampas.</p></div>
+    <div class="term met"><b>Rollback</b><p>Deshacer una acción y volver al estado anterior.</p></div>
+    <div class="term met"><b>Reproducible</b><p>Cualquiera lo repite y obtiene lo mismo (Docker + semilla fija).</p></div>
+    <div class="term met"><b>Trazabilidad</b><p>Cada decisión queda registrada con sus pruebas.</p></div>
+    </div>
+  </details>
+
+</main>
+<footer>Material de estudio · Proyecto de pasantía · Detectar → Responder → Cazar → Coordinar</footer>
+</body>
+</html>
