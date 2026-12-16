@@ -5,6 +5,7 @@ navegador (doble clic sobre el archivo `.html`).
 
 | Archivo | Uso |
 |---|---|
+| `mapa_mental.html` | Mapa mental con la analogía del edificio, las tecnologías y el glosario conectado. |
 | `guia_lab3.html` | Guía de estudio del Lab 3 (threat hunting con agente). |
 | `guia_lab4.html` | Guía de estudio del Lab 4 (respuesta multiagente). |
 | `presentacion_final.html` | Diapositivas del proyecto completo. |
